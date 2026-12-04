@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const PUBLIC = ["/", "/zh/", "/writing", "/zh/writing", "/privacy", "/zh/privacy", "/recorder", "/zh/recorder", "/one-of-one", "/zh/one-of-one"];
+const PUBLIC = ["/", "/zh/", "/writing", "/zh/writing", "/privacy", "/zh/privacy", "/recorder", "/zh/recorder", "/onemore-star", "/zh/onemore-star"];
 
 function watchErrors(page: Page) {
   const errors: string[] = [];
@@ -80,15 +80,15 @@ test("head: canonical, reciprocal hreflang and JSON-LD", async ({ page }) => {
 test("i18n leak: no English UI words on Chinese pages", async ({ page }) => {
   // Allowed Latin on ZH pages: names, brands, the brand phrase, email, units.
   const allow =
-    /^(One|one|more|thing|One more thing|Gabriel|Chen|Guangyu|Trimble|Flowgt|flowgt|loyalasabook|CITANZ|The|Muse|IT|AI|Macworld|TidBITS|Jobs|Announces|\$45|Million|Profit|Stevenote|One last thing|last|EN|RSS|GitHub|LinkedIn|YouTube|Cloudflare|GPC|Cookie|IP|gabriel@onemorething\.today|onemorething\.today|onemorething|Sample|a|video|post|English|Bilibili|SMIC|Wikipedia|Global|Privacy|Control|Gabriel Chen|FlowGT|Recorder|of|Mac|macOS|Windows|MP|MB|HEVC|NVIDIA|MIT|Faceplate|Inter|JetBrains|Mono|Chrome|Google|Drive|App|Store|Microsoft|Aidanfield|Christian|School|Middleton|Grange|p|\d+)$/;
-  for (const path of ["/zh/", "/zh/writing", "/zh/privacy", "/zh/recorder", "/zh/one-of-one"]) {
+    /^(One|one|more|thing|One more thing|Gabriel|Chen|Guangyu|Trimble|Flowgt|flowgt|loyalasabook|CITANZ|The|Muse|IT|AI|Macworld|TidBITS|Jobs|Announces|\$45|Million|Profit|Stevenote|One last thing|last|EN|RSS|GitHub|LinkedIn|YouTube|Cloudflare|GPC|Cookie|IP|gabriel@onemorething\.today|onemorething\.today|onemorething|Sample|a|video|post|English|Bilibili|SMIC|Wikipedia|Global|Privacy|Control|Gabriel Chen|FlowGT|Recorder|OneMore|Star|of|Mac|macOS|Windows|MP|MB|HEVC|NVIDIA|MIT|Faceplate|Inter|JetBrains|Mono|Chrome|Google|Drive|App|Store|Microsoft|Aidanfield|Christian|School|Middleton|Grange|p|\d+)$/;
+  for (const path of ["/zh/", "/zh/writing", "/zh/privacy", "/zh/recorder", "/zh/onemore-star"]) {
     await page.goto(path);
     const text = await page.evaluate(() => {
       const parts = [document.title, ...[...document.querySelectorAll("[aria-label],[alt],[title]")].filter((e) => !e.closest("[lang='en'],.lang")).flatMap((e) => [e.getAttribute("aria-label") ?? "", e.getAttribute("alt") ?? "", e.getAttribute("title") ?? ""])];
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const el = walker.currentNode.parentElement;
-        if (el && !el.closest("script,style,noscript,[lang='en'],.wordmark,.lang")) parts.push(walker.currentNode.textContent ?? "");
+        if (el && !el.closest("script,style,noscript,[lang='en'],[lang|='zh-Latn'],.wordmark,.lang")) parts.push(walker.currentNode.textContent ?? "");
       }
       return parts.join(" ");
     });
@@ -145,4 +145,21 @@ test("beacon rejects junk and the admin API rejects cross-origin writes", async 
   expect((await request.post("/api/t", { data: { type: "evil", path: "/" } })).status()).toBe(204);
   const cross = await request.post("/api/admin/posts", { data: { slug: "x" }, headers: { origin: "https://evil.example" } });
   expect([403]).toContain(cross.status());
+});
+
+test("onemore-star: the word game gives a star for a right word, and the old address moves", async ({ page, request }) => {
+  await page.goto("/zh/onemore-star#play");
+  const card = page.locator("[data-game]");
+  await card.locator(".g-tile", { hasText: "你" }).first().click();
+  await card.locator(".g-tile", { hasText: "好" }).first().click();
+  await expect(page.locator(".game-star.is-on")).toHaveCount(1);
+  await expect(card.locator(".g-say")).toContainText("你好");
+  for (const [from, to] of [
+    ["/one-of-one", "/onemore-star"],
+    ["/zh/one-of-one", "/zh/onemore-star"],
+  ]) {
+    const r = await request.get(from, { maxRedirects: 0 });
+    expect(r.status()).toBe(301);
+    expect(r.headers().location).toBe(to);
+  }
 });

@@ -1,13 +1,13 @@
 <!doctype html>
 <!--
-  Source of the One of One (一一学堂) posters. Rendered by scripts/one-of-one-poster.mjs.
+  Source of the OneMore Star (一一学堂) posters. Rendered by scripts/onemore-star-poster.mjs.
   One file, four layouts, picked with ?f=
     (none)  1242 × 1656  3:4   the page's poster and the Xiaohongshu cover
     sq      1080 × 1080  1:1   WeChat Moments
     cover    900 × 383   2.35:1 WeChat article cover
-    og      1200 × 630         link preview for /one-of-one
+    og      1200 × 630         link preview for /onemore-star
   Every size is in em, so a layout only sets the body font-size and rearranges the blocks.
-  Colours are the --ooo-* tokens in src/styles/tokens.css.
+  Colours are the --oms-* tokens in src/styles/tokens.css.
 -->
 <html lang="zh-Hans">
   <head>
@@ -27,21 +27,21 @@
         src: url("../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2") format("woff2-variations");
       }
       :root {
-        --ground: #f2ede6;
-        --paper: #fffdf9;
-        --line: #e6dfd5;
-        --coral: #f2697e;
-        --coral-ink: #c2334f;
-        --coral-tint: #fde3e5;
-        --sky: #5aa9e6;
-        --sky-ink: #1f6aa8;
-        --sky-tint: #dcecfa;
-        --mint: #5cc6a7;
-        --mint-tint: #d9f2e9;
-        --sun: #ffc23d;
-        --sun-tint: #fff1c9;
-        --ink: #1f2544;
-        --ink-2: #5b6180;
+        --ground: #efeaf6;
+        --paper: #fffdfa;
+        --line: #e3dcee;
+        --coral: #ff7a66;
+        --coral-ink: #b93a2a;
+        --coral-tint: #ffe4de;
+        --sky: #9b8cf2;
+        --sky-ink: #4f40b8;
+        --sky-tint: #ece7ff;
+        --mint: #4cc3a0;
+        --mint-tint: #d8f3ea;
+        --sun: #ffbf2e;
+        --sun-tint: #fff0c6;
+        --ink: #24224a;
+        --ink-2: #5d5a80;
         --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       }
       * {
@@ -72,11 +72,10 @@
       .ghost {
         position: absolute;
         font: 900 46em/0.8 "Noto Serif SC";
-        color: rgba(242, 105, 126, 0.09);
+        color: rgba(155, 140, 242, 0.12);
         white-space: nowrap;
         left: -0.06em;
         bottom: 0.1em;
-        display: none;
       }
       .tab,
       .status {
@@ -146,6 +145,30 @@
         --t: var(--sun-tint);
         --g: rgba(255, 194, 61, 0.55);
         rotate: 2deg;
+      }
+      .url {
+        display: none;
+      }
+      .cover .url,
+      .og .url {
+        display: block;
+        margin-top: 1em;
+        font: 600 2em/1 var(--sans);
+        letter-spacing: 0.08em;
+        color: var(--ink-2);
+      }
+      .logo {
+        position: relative;
+        width: 78em;
+        height: auto;
+        overflow: visible;
+      }
+      .sq .logo {
+        width: 66em;
+      }
+      .cover .logo,
+      .og .logo {
+        width: 44em;
       }
       .star {
         position: absolute;
@@ -375,19 +398,30 @@
   </head>
   <body>
     <div class="sheet">
+      <span class="ghost">星</span>
       <span class="tab"><i class="dot"></i>中文 · 第一门课</span>
       <span class="status">基督城 · 线上 · 筹备中</span>
-      <div class="cells"><span>因</span><span>材</span><span>施</span><span>教</span><i class="star"></i></div>
+      <svg class="logo" viewBox="0 0 372 132" aria-hidden="true">
+        <rect x="4" y="10" width="112" height="112" rx="18" fill="#fffdfa" stroke="#ff7a66" stroke-width="4" />
+        <path d="M60 10v112M4 66h112" stroke="#e3dcee" stroke-width="2" stroke-dasharray="5 5" fill="none" />
+        <rect x="22" y="57" width="76" height="18" rx="9" fill="#ff7a66" transform="rotate(-4 60 66)" />
+        <rect x="130" y="10" width="112" height="112" rx="18" fill="#fffdfa" stroke="#9b8cf2" stroke-width="4" />
+        <path d="M186 10v112M130 66h112" stroke="#e3dcee" stroke-width="2" stroke-dasharray="5 5" fill="none" />
+        <rect x="148" y="57" width="76" height="18" rx="9" fill="#9b8cf2" transform="rotate(-4 186 66)" />
+        <rect x="256" y="10" width="112" height="112" rx="18" fill="#24224a" />
+        <path transform="translate(312 68) scale(.88)" d="M0-50 14.7-20.2 47.6-15.5 23.8 7.7 29.4 40.5 0 25-29.4 40.5-23.8 7.7-47.6-15.5-14.7-20.2Z" fill="#ffbf2e" stroke="#ffbf2e" stroke-width="6" stroke-linejoin="round" />
+      </svg>
       <div class="words">
-        <p class="en">One <em>of</em> One</p>
+        <p class="en">OneMore <em>Star</em></p>
         <p class="cn">一一学堂</p>
         <p class="place"><i class="dot"></i>基督城 <b>＋</b> 线上</p>
-        <p class="line">一个孩子，一套教材。<br />一句一句，开口说中文。</p>
+        <p class="url">onemorething.today/onemore-star</p>
+        <p class="line">一个孩子，一套教材。<br />一笔，一笔，再得一颗星。</p>
       </div>
       <div class="chips">
         <span><i class="dot"></i>数据定制</span><span><i class="dot"></i>教材定制</span><span><i class="dot"></i>动画定制</span><span><i class="dot"></i>课后报告</span>
       </div>
-      <div class="foot"><span>小班 · 专业老师 · 基督城和线上都能上</span><span>onemorething.today/one-of-one</span></div>
+      <div class="foot"><span>小班 · 专业老师 · 基督城和线上都能上</span><span>onemorething.today/onemore-star</span></div>
     </div>
   </body>
 </html>

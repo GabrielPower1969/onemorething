@@ -23,7 +23,7 @@ export const SOCIAL: { id: SocialId; url: string; header: boolean }[] = [
   { id: "bilibili", url: "https://space.bilibili.com/109002669", header: true },
 ];
 
-export type ProjectId = "recorder" | "oneofone" | "flowgt" | "loyal";
+export type ProjectId = "recorder" | "onemorestar" | "flowgt" | "loyal";
 
 /**
  * The "Projects" menu in the header, in order. A project has either a page on this site (`path`,
@@ -32,7 +32,7 @@ export type ProjectId = "recorder" | "oneofone" | "flowgt" | "loyal";
  */
 export const PROJECTS: { id: ProjectId; path?: string; url?: string; fresh?: boolean }[] = [
   { id: "recorder", path: "/recorder", fresh: true },
-  { id: "oneofone", path: "/one-of-one", fresh: true },
+  { id: "onemorestar", path: "/onemore-star", fresh: true },
   { id: "flowgt", url: "https://flowgt.co.nz" },
   { id: "loyal", url: "https://loyalasabook.com" },
 ];

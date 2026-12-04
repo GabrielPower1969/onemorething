@@ -16,7 +16,7 @@ architecture change.
 | Production build + local run | `npm run build && npx astro preview --port 4322` |
 | Binding types after editing wrangler.jsonc | `npx wrangler types` |
 | Review screenshots | `node scripts/shoot.mjs <baseUrl> <outDir> [paths…]` |
-| Posters and share images | `node scripts/recorder-poster.mjs` · `node scripts/one-of-one-poster.mjs [folder for social sizes]` |
+| Posters and share images | `node scripts/recorder-poster.mjs` · `node scripts/onemore-star-poster.mjs [folder for social sizes]` |
 | Secret / personal-data scan | `npm run hygiene` (`--history` scans all commits) |
 | Live security check after a deploy | `npm run security:check` (`OMT_RESOLVE=<ip>` if local DNS is stale) |
 
@@ -29,8 +29,8 @@ src/i18n/locales.ts       language codes (html/hreflang/og/rss/Intl), NZ time zo
 src/i18n/alternates.ts    hreflang, canonical, language-toggle target — the only place that decides them
 src/styles/tokens.css     design tokens (same names as the Figma variables)
 src/views/*.astro         page bodies shared by EN and ZH routes
-src/views/Recorder.astro, OneOfOne.astro   project pages (/recorder, /one-of-one); shared layout in
-                          src/styles/project.css, pictures in public/recorder and public/one-of-one
+src/views/Recorder.astro, OneMoreStar.astro   project pages (/recorder, /onemore-star); shared layout in
+                          src/styles/project.css, pictures in public/recorder and public/onemore-star
 src/pages/**              thin route files; src/pages/zh/* also import styles/zh-fonts.css
 src/lib/                  server logic: posts (D1), markdown (sanitizer), access (JWT), analytics, stats, media (R2)
 src/scripts/              client JS: site.ts (public), typeon.ts, track.ts, admin.ts, head-inline.js

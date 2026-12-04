@@ -16,14 +16,39 @@ export function canonicalRedirect(url: URL): Response | null {
   if (url.protocol === "https:" && url.hostname === SITE.productionHost) return null;
   return new Response(null, {
     status: 301,
-    headers: { location: `${SITE.origin}${url.pathname}${url.search}`, "cache-control": "public, max-age=3600" },
+    headers: {
+      location: `${SITE.origin}${url.pathname}${url.search}`,
+      "cache-control": "public, max-age=3600",
+    },
   });
 }
 
 /** The security.txt alias required by older scanners (RFC 9116 §3: may redirect to the canonical file). */
 export function securityTxtAlias(url: URL): Response | null {
   if (url.pathname !== "/security.txt") return null;
-  return new Response(null, { status: 301, headers: { location: "/.well-known/security.txt" } });
+  return new Response(null, {
+    status: 301,
+    headers: { location: "/.well-known/security.txt" },
+  });
+}
+
+/** Pages that moved. One of One was renamed OneMore Star on 2026-12-05; old links keep working. */
+const MOVED: Record<string, string> = {
+  "/one-of-one": "/onemore-star",
+  "/zh/one-of-one": "/zh/onemore-star",
+};
+
+/** 301 from a moved page's old path (with or without a trailing slash) to its new one. */
+export function movedPage(url: URL): Response | null {
+  const to = MOVED[url.pathname.replace(/(.)\/$/, "$1")];
+  if (!to) return null;
+  return new Response(null, {
+    status: 301,
+    headers: {
+      location: `${to}${url.search}`,
+      "cache-control": "public, max-age=86400",
+    },
+  });
 }
 
 const ADMIN = /^\/(admin|api\/admin)(\/|$)/;
@@ -54,7 +79,10 @@ export function secure(request: Request, response: Response): Response {
     const extra = ["frame-ancestors 'none'", "upgrade-insecure-requests"].filter((d) => !csp.includes(d.split(" ")[0]));
     h.set("content-security-policy", [csp.replace(/;\s*$/, ""), ...extra].join("; "));
   } else if (!csp) {
-    h.set("content-security-policy", isHtml ? "frame-ancestors 'none'; upgrade-insecure-requests" : "default-src 'none'; frame-ancestors 'none'");
+    h.set(
+      "content-security-policy",
+      isHtml ? "frame-ancestors 'none'; upgrade-insecure-requests" : "default-src 'none'; frame-ancestors 'none'",
+    );
   }
 
   if (!isProdHost(url.hostname) || isAdmin) h.set("x-robots-tag", "noindex, nofollow");

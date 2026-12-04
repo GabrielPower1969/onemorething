@@ -42,7 +42,7 @@ export async function sitemap(): Promise<Response> {
     { path: "/", available: ["en", "zh"] },
     { path: "/writing", available: ["en", "zh"] },
     { path: "/recorder", available: ["en", "zh"] },
-    { path: "/one-of-one", available: ["en", "zh"] },
+    { path: "/onemore-star", available: ["en", "zh"] },
     { path: "/privacy", available: ["en", "zh"] },
   ];
   try {

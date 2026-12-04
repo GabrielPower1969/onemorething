@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Renders scripts/one-of-one-poster.html.
-//   node scripts/one-of-one-poster.mjs            → public/one-of-one/{poster.png,poster.webp,og.png}
-//   node scripts/one-of-one-poster.mjs <folder>   → also the social sizes into <folder>:
+// Renders scripts/onemore-star-poster.html.
+//   node scripts/onemore-star-poster.mjs            → public/onemore-star/{poster.png,poster.webp,og.png}
+//   node scripts/onemore-star-poster.mjs <folder>   → also the social sizes into <folder>:
 //       xiaohongshu-1242x1656.png, wechat-moments-1080x1080.png, wechat-cover-900x383.png
 // Uses the Chrome installed on this machine through Playwright.
 import { chromium } from "@playwright/test";
@@ -9,8 +9,8 @@ import sharp from "sharp";
 import { copyFileSync, mkdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-const src = pathToFileURL("scripts/one-of-one-poster.html").href;
-const out = "public/one-of-one";
+const src = pathToFileURL("scripts/onemore-star-poster.html").href;
+const out = "public/onemore-star";
 const social = process.argv[2];
 mkdirSync(out, { recursive: true });
 
@@ -34,4 +34,4 @@ if (social) {
 await browser.close();
 
 await sharp(`${out}/poster.png`).webp({ quality: 88 }).toFile(`${out}/poster.webp`);
-console.log(`one-of-one-poster: poster.png, poster.webp and og.png → ${out}${social ? `; social sizes → ${social}` : ""}`);
+console.log(`onemore-star-poster: poster.png, poster.webp and og.png → ${out}${social ? `; social sizes → ${social}` : ""}`);

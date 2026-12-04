@@ -1,0 +1,91 @@
+---
+/**
+ * OneMore Star mark: two practice squares (田字格) with one stroke in each, which reads 一一,
+ * then one more square with the gold star sticker: “one, one, one more star”. The two squares are
+ * two different children (coral and lavender). `icon` draws only the star square, the form used
+ * at 32px. Colours come from the --oms-* tokens. Decorative unless `label` is set.
+ */
+interface Props {
+  label?: string;
+  class?: string;
+  icon?: boolean;
+}
+const { label, class: className, icon = false } = Astro.props;
+const STAR = "M0-50 14.7-20.2 47.6-15.5 23.8 7.7 29.4 40.5 0 25-29.4 40.5-23.8 7.7-47.6-15.5-14.7-20.2Z";
+---
+
+<svg
+  class:list={["oms-logo", icon && "oms-logo-icon", className]}
+  viewBox={icon ? "0 0 120 120" : "0 0 372 132"}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+  focusable="false"
+>
+  {
+    icon ? (
+      <g class="tile tile-star">
+        <rect x="0" y="0" width="120" height="120" rx="26" />
+        <path class="star" transform="translate(60 63) scale(.94)" d={STAR} />
+      </g>
+    ) : (
+      <>
+        <g class="tile tile-1">
+          <g class="cell">
+            <rect x="4" y="10" width="112" height="112" rx="18" />
+            <path d="M60 10v112M4 66h112" />
+          </g>
+          <rect class="stroke stroke-1" x="22" y="57" width="76" height="18" rx="9" transform="rotate(-4 60 66)" />
+        </g>
+        <g class="tile tile-2">
+          <g class="cell cell-2">
+            <rect x="130" y="10" width="112" height="112" rx="18" />
+            <path d="M186 10v112M130 66h112" />
+          </g>
+          <rect class="stroke stroke-2" x="148" y="57" width="76" height="18" rx="9" transform="rotate(-4 186 66)" />
+        </g>
+        <g class="tile tile-star">
+          <rect x="256" y="10" width="112" height="112" rx="18" />
+          <path class="star" transform="translate(312 68) scale(.88)" d={STAR} />
+        </g>
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .oms-logo {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .cell rect {
+    fill: var(--oms-paper);
+    stroke: var(--oms-coral);
+    stroke-width: 4;
+  }
+  .cell-2 rect {
+    stroke: var(--oms-lilac);
+  }
+  .cell path {
+    fill: none;
+    stroke: var(--oms-line);
+    stroke-width: 2;
+    stroke-dasharray: 5 5;
+  }
+  .stroke {
+    fill: var(--oms-coral);
+  }
+  .stroke-2 {
+    fill: var(--oms-lilac);
+  }
+  .tile-star rect {
+    fill: var(--oms-navy);
+  }
+  .star {
+    fill: var(--oms-gold);
+    stroke: var(--oms-gold);
+    stroke-width: 6;
+    stroke-linejoin: round;
+  }
+</style>

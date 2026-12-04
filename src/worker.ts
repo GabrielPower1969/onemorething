@@ -4,12 +4,12 @@
  * in exactly one place. The Astro handler serves static files itself when they match.
  */
 import { handle } from "@astrojs/cloudflare/handler";
-import { canonicalRedirect, secure, securityTxtAlias } from "./lib/secure";
+import { canonicalRedirect, movedPage, secure, securityTxtAlias } from "./lib/secure";
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const early = canonicalRedirect(url) ?? securityTxtAlias(url);
+    const early = canonicalRedirect(url) ?? securityTxtAlias(url) ?? movedPage(url);
     if (early) return secure(request, early);
     const response = await handle(request, env, ctx);
     return secure(request, response);

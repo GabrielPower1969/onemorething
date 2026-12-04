@@ -29,33 +29,38 @@
   --rec-record-ink: #a8301c;
 
   /*
-   * One of One (/one-of-one). For girls and boys, leaning a little towards girls: oat ground, warm
-   * paper, navy ink, coral as the main colour, sky, mint and butter as small touches.
-   * Text on --ooo-paper: --ooo-ink 14.7:1, --ooo-ink-2 6.0:1, --ooo-coral-ink 5.3:1, --ooo-sky-ink 5.6:1
-   * (on --ooo-ground: 12.8, 5.2, 4.65, 4.9). --ooo-coral, --ooo-sky, --ooo-mint, --ooo-sun and the
-   * tints are graphics only. On --ooo-navy: --ooo-navy-ink-2 8.2:1.
+   * OneMore Star (/onemore-star), 一一学堂. For girls and boys, leaning a little towards girls without
+   * princess pink: lilac ground, warm paper, deep indigo ink, coral and lavender for the two practice
+   * squares, a gold star, mint as a small touch.
+   * Text on --oms-paper: --oms-ink 14.7:1, --oms-ink-2 6.4:1, --oms-coral-ink 5.6:1, --oms-lilac-ink 7.5:1,
+   * --oms-mint-ink 5.2:1. On --oms-ground: 12.7, 5.5, 4.8, 6.4, 4.4 (mint-ink: large text only).
+   * On the tints (coral/lilac/gold/mint): --oms-ink ≥ 12.4:1, --oms-ink-2 ≥ 5.4:1, --oms-coral-ink ≥ 4.7:1,
+   * --oms-lilac-ink ≥ 6.3:1. --oms-paper on --oms-coral-ink 5.6:1, on --oms-lilac-ink 7.5:1.
+   * On --oms-navy: --oms-navy-ink 14.7:1, --oms-navy-ink-2 9.0:1, --oms-gold 9.1:1.
+   * --oms-coral, --oms-lilac, --oms-mint, --oms-gold and the tints are graphics only.
    */
-  --ooo-ground: #f2ede6;
-  --ooo-paper: #fffdf9;
-  --ooo-line: #e6dfd5;
-  --ooo-coral: #f2697e;
-  --ooo-coral-ink: #c2334f;
-  --ooo-coral-tint: #fde3e5;
-  --ooo-sky: #5aa9e6;
-  --ooo-sky-ink: #1f6aa8;
-  --ooo-sky-tint: #dcecfa;
-  --ooo-mint: #5cc6a7;
-  --ooo-mint-tint: #d9f2e9;
-  --ooo-sun: #ffc23d;
-  --ooo-sun-tint: #fff1c9;
-  --ooo-ink: #1f2544;
-  --ooo-ink-2: #5b6180;
-  --ooo-navy: #1f2544;
-  --ooo-navy-ink: #fffdf9;
-  --ooo-navy-ink-2: #b9bfd8;
-  --ooo-maths: #5aa9e6;
-  --ooo-cs: #5cc6a7;
-  --ooo-art: #ffc23d;
+  --oms-ground: #efeaf6;
+  --oms-paper: #fffdfa;
+  --oms-line: #e3dcee;
+  --oms-coral: #ff7a66;
+  --oms-coral-ink: #b93a2a;
+  --oms-coral-tint: #ffe4de;
+  --oms-lilac: #9b8cf2;
+  --oms-lilac-ink: #4f40b8;
+  --oms-lilac-tint: #ece7ff;
+  --oms-mint: #4cc3a0;
+  --oms-mint-ink: #1d7a5f;
+  --oms-mint-tint: #d8f3ea;
+  --oms-gold: #ffbf2e;
+  --oms-gold-tint: #fff0c6;
+  --oms-ink: #24224a;
+  --oms-ink-2: #5d5a80;
+  --oms-navy: #24224a;
+  --oms-navy-ink: #fffdfa;
+  --oms-navy-ink-2: #c9c4ea;
+  --oms-maths: #9b8cf2;
+  --oms-cs: #4cc3a0;
+  --oms-art: #ffbf2e;
 
   /* omt/space */
   --gutter: 24px;

@@ -28,13 +28,14 @@ export const SECTIONS = [
   "rec-numbers",
   "rec-poster",
   "rec-get",
-  // /one-of-one
-  "ooo-hero",
-  "ooo-loop",
-  "ooo-kept",
-  "ooo-teacher",
-  "ooo-open",
-  "ooo-join",
+  // /onemore-star
+  "oms-hero",
+  "oms-loop",
+  "oms-game",
+  "oms-kept",
+  "oms-teacher",
+  "oms-open",
+  "oms-join",
 ] as const;
 
 export const OUT_TARGETS = new Set<string>([

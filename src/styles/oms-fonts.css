@@ -1,5 +1,5 @@
 /*
- * One of One only (imported by src/views/OneOfOne.astro). The page shows Chinese display type in both
+ * OneMore Star only (imported by src/views/OneMoreStar.astro). The page shows Chinese display type in both
  * languages, so it loads Noto Serif SC at 400 and 900. The files are unicode-range slices; a browser
  * downloads only the slices whose characters are on the page.
  */

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { canonicalRedirect, secure, securityTxtAlias, HSTS } from "../../src/lib/secure";
+import { canonicalRedirect, movedPage, secure, securityTxtAlias, HSTS } from "../../src/lib/secure";
 
 const req = (u: string) => new Request(u);
 const html = (csp?: string) =>
@@ -22,6 +22,19 @@ describe("canonical redirects", () => {
   });
   it("aliases /security.txt to the well-known path", () => {
     expect(securityTxtAlias(new URL("https://onemorething.today/security.txt"))?.headers.get("location")).toBe("/.well-known/security.txt");
+  });
+  it("sends the class page's old paths to its new name", () => {
+    for (const [from, to] of [
+      ["https://onemorething.today/one-of-one", "/onemore-star"],
+      ["https://onemorething.today/one-of-one/", "/onemore-star"],
+      ["https://onemorething.today/zh/one-of-one?ref=x", "/zh/onemore-star?ref=x"],
+    ]) {
+      const r = movedPage(new URL(from));
+      expect(r?.status).toBe(301);
+      expect(r?.headers.get("location")).toBe(to);
+    }
+    expect(movedPage(new URL("https://onemorething.today/onemore-star"))).toBeNull();
+    expect(movedPage(new URL("https://onemorething.today/"))).toBeNull();
   });
 });
 

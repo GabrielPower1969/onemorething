@@ -1,5 +1,5 @@
 /*
- * Project pages (/recorder, /one-of-one): paper sheets on a coloured ground, a tab cut into the
+ * Project pages (/recorder, /onemore-star): paper sheets on a coloured ground, a tab cut into the
  * sheet's corner, one accent dot, large faint words behind the hero and a floating dock.
  * A page sets the four --pp-* colours on its .pp wrapper and adds its own sections in its view.
  *   --pp-ground      the ground between the sheets

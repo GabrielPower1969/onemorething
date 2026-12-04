@@ -1,0 +1,1575 @@
+---
+/**
+ * /onemore-star — OneMore Star (一一学堂), a small after-school class. First subject: Chinese.
+ * “One, one, one more star”: the mark is two practice squares and a gold star, the page has a small
+ * word-building game (src/scripts/onemore-star.ts) and a sign-up form that writes an email to the
+ * head teacher; nothing typed is stored by the site.
+ * Same sheet layout as the other project pages (src/styles/project.css). The page is themed per
+ * subject: SUBJECTS below lists them, `data-subject` on the root picks the palette, and the bar at
+ * the top shows which one is open. Adding maths later means a palette block in <style>, a `subject`
+ * prop and its copy; the layout stays.
+ */
+import "../styles/project.css";
+import "../styles/oms-fonts.css";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import StarLogo from "../components/StarLogo.astro";
+import { SITE } from "../config/site";
+import { rich, useT, type Locale, type MessageKey } from "../i18n";
+import { BOTH } from "../i18n/alternates";
+import { publishedCountSafe } from "../lib/page-data";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const count = await publishedCountSafe();
+const k = (key: string) => t(`onemorestar.${key}` as MessageKey);
+
+const SUBJECTS = [
+  { id: "chinese", label: k("subChinese"), open: true },
+  { id: "maths", label: k("subMaths"), open: false },
+  { id: "cs", label: k("subCs"), open: false },
+  { id: "art", label: k("subArt"), open: false },
+];
+const IDEAS = ["i1", "i2", "i3", "i4"];
+const CUSTOM = ["c1", "c2", "c3", "c4"];
+const BUBBLES = ["sb1", "sb2", "sb3", "sb4"];
+const REPORT = ["p1", "p2", "p3", "p4", "p5"];
+const FACTS = ["wTime", "wPlace", "wSize", "wFirst"];
+const ROUNDS = [
+  { id: "g1", emoji: "👋" },
+  { id: "g2", emoji: "🐱" },
+  { id: "g3", emoji: "🍎" },
+  { id: "g4", emoji: "🌙" },
+  { id: "g5", emoji: "⭐" },
+];
+const MODES = ["modeBoth", "modeCc", "modeOnline"];
+const DOCK = [
+  { href: "#idea", label: k("navIdea") },
+  { href: "#play", label: k("navPlay") },
+  { href: "#join", label: k("navJoin"), main: true },
+  { href: "#speak", label: k("navSpeak") },
+  { href: "#when", label: k("navWhen") },
+];
+const [before, after] = k("formNote").split("{email}");
+---
+<Base
+  page={{ locale: lang, path: "/onemore-star", available: BOTH }}
+  title={k("title")}
+  description={k("description")}
+  ogImage="/onemore-star/og.png"
+  showWriting={count > 0}
+>
+  <div class="oms" data-subject="chinese">
+    <div class="pp">
+      <ul class="subjects" role="list" aria-label={k("subjects")}>
+        {
+          SUBJECTS.map((s) => (
+            <li class:list={["subject", `subject-${s.id}`, s.open && "is-open"]} aria-current={s.open ? "true" : undefined}>
+              <span class="subject-dot" aria-hidden="true" />
+              <span class="subject-name">{s.label}</span>
+              <span class="subject-when">{s.open ? k("subNow") : k("subSoon")}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <section class="sheet hero" data-section="oms-hero" data-ghost-a={k("ghostTop")} data-ghost-b={k("ghostBottom")}>
+        <p class="tab meta"><span class="dot" aria-hidden="true"></span>{k("tab")}</p>
+        <p class="status meta">{k("status")}<span class="dot" aria-hidden="true"></span></p>
+        <p class="say say-l" set:html={rich(k("heroLeft"))} />
+        <div class="object">
+          <StarLogo class="hero-logo" />
+          <h1 class="name" aria-label={k("nameAria")}>
+            <span class="name-en" lang="en">OneMore <em>Star</em></span>
+            <span class="name-cn" lang="zh-Hans">{k("cn")}</span>
+          </h1>
+          <p class="motto">{k("motto")}</p>
+        </div>
+        <p class="say say-r" set:html={rich(k("heroRight"))} />
+      </section>
+
+      <section class="sheet band" data-reveal>
+        <p class="phrase" lang="zh-Hans">
+          {[...k("phrase")].map((ch) => <span class="glyph">{ch}</span>)}
+        </p>
+        <p class="gloss"><em>{k("phraseGloss")}</em></p>
+        <p class="lead quiet band-intro">{k("intro")}</p>
+      </section>
+
+      <section id="idea" class="sheet" data-section="oms-loop" aria-labelledby="idea-h" data-reveal>
+        <header class="sheet-head">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("ideaHeading")}</p>
+          <h2 id="idea-h" class="title" set:html={rich(k("ideaTitle"))} />
+        </header>
+        <ol class="points" role="list">
+          {
+            IDEAS.map((p, i) => (
+              <li>
+                <span class="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3>{k(`${p}Title`)}</h3>
+                <p>{k(`${p}Body`)}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="custom">
+          <h3>{k("customTitle")}</h3>
+          <ul role="list">
+            {CUSTOM.map((c) => <li><span class="dot" aria-hidden="true" />{k(c)}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="play" class="sheet game" data-section="oms-game" aria-labelledby="play-h" data-reveal>
+        <div class="game-text">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("gameHeading")}</p>
+          <h2 id="play-h" class="title" set:html={rich(k("gameTitle"))} />
+          <p class="lead quiet">{k("gameBody")}</p>
+          <p class="game-stars" aria-label={k("gameStars")}>
+            {ROUNDS.map(() => <span class="game-star" aria-hidden="true">★</span>)}
+            <span class="game-count" data-game-count>0 / {ROUNDS.length}</span>
+          </p>
+        </div>
+        <div
+          class="game-card"
+          data-game
+          data-progress={k("gameProgress")}
+          data-right={k("gameRight")}
+          data-wrong={k("gameWrong")}
+          data-listen={k("gameListen")}
+          data-next={k("gameNext")}
+          data-again={k("gameAgain")}
+          data-done={k("gameDone")}
+          data-done-body={k("gameDoneBody")}
+          data-join={k("gameJoin")}
+          data-skip={k("gameSkip")}
+          data-slots={k("gameSlots")}
+          data-tiles={k("gameTiles")}
+        >
+          <ol class="game-rounds" role="list" data-game-rounds>
+            {
+              ROUNDS.map((r) => (
+                <li data-word={k(`${r.id}Word`)} data-pinyin={k(`${r.id}Pinyin`)} data-hint={k(`${r.id}Hint`)} data-emoji={r.emoji}>
+                  <span class="game-emoji" aria-hidden="true">{r.emoji}</span>
+                  <span lang="zh-Hans" class="game-word">{k(`${r.id}Word`)}</span>
+                  <span class="game-pinyin" lang="zh-Latn-pinyin">{k(`${r.id}Pinyin`)}</span>
+                </li>
+              ))
+            }
+          </ol>
+          <noscript><p class="small quiet">{k("gameNoJs")}</p></noscript>
+        </div>
+      </section>
+
+      <section id="speak" class="sheet speak" data-section="oms-kept" aria-labelledby="speak-h" data-reveal>
+        <div class="speak-text">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("speakHeading")}</p>
+          <h2 id="speak-h" class="title" set:html={rich(k("speakTitle"))} />
+          <p class="lead quiet">{k("speakBody")}</p>
+        </div>
+        <ul class="bubbles" role="list" lang="zh-Hans">
+          {
+            BUBBLES.map((b, i) => (
+              <li class:list={["bubble", `bubble-${i + 1}`]}>
+                <button type="button" class="bubble-btn" data-bubble>
+                  {k(b)}
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="parents" class="sheet dark parents" data-section="oms-teacher" aria-labelledby="parents-h" data-reveal>
+        <div class="parents-text">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("parentsHeading")}</p>
+          <h2 id="parents-h" class="title">{k("parentsTitle")}</h2>
+        </div>
+        <ol class="report" role="list">
+          {
+            REPORT.map((r, i) => (
+              <li>
+                <span class="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {k(r)}
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="sheet teachers" aria-labelledby="teachers-h" data-reveal>
+        <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("teachersHeading")}</p>
+        <h2 id="teachers-h" class="title" set:html={rich(k("teachersTitle"))} />
+        <p class="lead quiet">{k("teachersBody")}</p>
+      </section>
+
+      <section id="when" class="sheet when" data-section="oms-open" aria-labelledby="when-h" data-reveal>
+        <header class="sheet-head">
+          <h2 id="when-h" class="label meta"><span class="dot" aria-hidden="true"></span>{k("whenHeading")}</h2>
+        </header>
+        <dl class="facts">
+          {
+            FACTS.map((f) => (
+              <div class="fact">
+                <dt>{k(f)}</dt>
+                <dd>{k(`${f}V`)}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="next">
+          <h3>{k("nextTitle")}</h3>
+          <p>{k("nextBody")}</p>
+        </div>
+      </section>
+
+      <section class="sheet poster" aria-labelledby="poster-h" data-reveal>
+        <div class="poster-art">
+          <img src="/onemore-star/poster.webp" width="1242" height="1656" alt={k("posterAlt")} loading="lazy" decoding="async" />
+        </div>
+        <div class="poster-text">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("posterHeading")}</p>
+          <h2 id="poster-h" class="title">{k("posterTitle")}</h2>
+          <div class="logo-card">
+            <div class="logo-marks">
+              <StarLogo class="card-logo" />
+              <span class="icons">
+                <StarLogo icon class="icon-64" />
+                <StarLogo icon class="icon-32" />
+              </span>
+            </div>
+            <p class="small">{k("logoBody")}</p>
+          </div>
+          <a class="button ghost" href="/onemore-star/poster.png" download="onemore-star-poster.png">
+            <Icon name="download" size={18} />
+            {k("posterDownload")}
+          </a>
+        </div>
+      </section>
+
+      <section id="join" class="sheet join" data-section="oms-join" aria-labelledby="join-h" data-reveal>
+        <div class="join-text">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("joinHeading")}</p>
+          <h2 id="join-h" class="title title-xl" set:html={rich(k("joinTitle"))} />
+          <p class="lead quiet">{k("joinBody")}</p>
+          <div class="teacher-card">
+            <StarLogo icon class="teacher-mark" />
+            <div>
+              <p class="teacher-name">{k("teacherName")}</p>
+              <p class="small quiet">{k("teacherRole")}</p>
+            </div>
+            <p class="teacher-say">{k("teacherSay")}</p>
+          </div>
+        </div>
+        <form
+          class="join-form"
+          action={`mailto:${SITE.email}`}
+          method="post"
+          enctype="text/plain"
+          data-join-form
+          data-email={SITE.email}
+          data-subject={k("mailSubject")}
+          data-l-parent={k("mailParent")}
+          data-l-age={k("mailAge")}
+          data-l-phone={k("mailPhone")}
+          data-l-mode={k("mailMode")}
+          data-l-msg={k("mailMsg")}
+        >
+          <h3 class="form-title">{k("formHeading")}</h3>
+          <div class="field-row">
+            <label class="field">
+              <span>{k("formParent")}</span>
+              <input name="parent" autocomplete="name" maxlength="60" />
+            </label>
+            <label class="field field-age">
+              <span>{k("formAge")}</span>
+              <input name="age" inputmode="numeric" maxlength="10" />
+            </label>
+          </div>
+          <label class="field">
+            <span>{k("formPhone")}</span>
+            <input name="phone" type="tel" autocomplete="tel" maxlength="30" />
+          </label>
+          <fieldset class="modes">
+            <legend>{k("formMode")}</legend>
+            {
+              MODES.map((m, i) => (
+                <label class="mode">
+                  <input type="radio" name="mode" value={k(m)} checked={i === 0} />
+                  <span>{k(m)}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <label class="field">
+            <span>{k("formMsg")}</span>
+            <textarea name="message" rows="3" maxlength="1000" placeholder={k("formMsgHint")}></textarea>
+          </label>
+          <button class="button send" type="submit" data-track-email="mailto">
+            <Icon name="mail" size={20} />
+            {k("formSend")}
+          </button>
+          <p class="small quiet form-note">
+            {before}<a href={`mailto:${SITE.email}`} data-track-email="mailto">{SITE.email}</a>{after}
+          </p>
+        </form>
+      </section>
+    </div>
+
+    <nav class="pp-dock" aria-label={k("dock")}>
+      {
+        DOCK.map((d) => (
+          <a href={d.href} class:list={[d.main && "dock-main"]}>
+            {d.main && <span class="dot" aria-hidden="true" />}
+            {d.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/onemore-star";
+</script>
+
+<style>, a `subject`
+ * prop and its copy; the layout stays.
+ */
+import "../styles/project.css";
+import "../styles/oms-fonts.css";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import StarLogo from "../components/StarLogo.astro";
+import { SITE } from "../config/site";
+import { rich, useT, type Locale, type MessageKey } from "../i18n";
+import { BOTH } from "../i18n/alternates";
+import { publishedCountSafe } from "../lib/page-data";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const count = await publishedCountSafe();
+const k = (key: string) => t(`onemorestar.${key}` as MessageKey);
+
+const SUBJECTS = [
+  { id: "chinese", label: k("subChinese"), open: true },
+  { id: "maths", label: k("subMaths"), open: false },
+  { id: "cs", label: k("subCs"), open: false },
+  { id: "art", label: k("subArt"), open: false },
+];
+const IDEAS = ["i1", "i2", "i3", "i4"];
+const CUSTOM = ["c1", "c2", "c3", "c4"];
+const BUBBLES = ["sb1", "sb2", "sb3", "sb4"];
+const REPORT = ["p1", "p2", "p3", "p4", "p5"];
+const FACTS = ["wTime", "wPlace", "wSize", "wFirst"];
+const DOCK = [
+  { href: "#idea", label: k("navIdea") },
+  { href: "#speak", label: k("navSpeak") },
+  { href: "#join", label: k("navJoin"), main: true },
+  { href: "#parents", label: k("navParents") },
+  { href: "#when", label: k("navWhen") },
+];
+---
+
+<Base
+  page={{ locale: lang, path: "/onemore-star", available: BOTH }}
+  title={k("title")}
+  description={k("description")}
+  ogImage="/onemore-star/og.png"
+  showWriting={count > 0}
+>
+  <div class="oms" data-subject="chinese">
+    <div class="pp">
+      <ul class="subjects" role="list" aria-label={k("subjects")}>
+        {
+          SUBJECTS.map((s) => (
+            <li class:list={["subject", `subject-${s.id}`, s.open && "is-open"]} aria-current={s.open ? "true" : undefined}>
+              <span class="subject-dot" aria-hidden="true" />
+              <span class="subject-name">{s.label}</span>
+              <span class="subject-when">{s.open ? k("subNow") : k("subSoon")}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <section class="sheet hero" data-section="oms-hero" data-ghost-a={k("ghostTop")} data-ghost-b={k("ghostBottom")}>
+        <p class="tab meta"><span class="dot" aria-hidden="true"></span>{k("tab")}</p>
+        <p class="status meta">{k("status")}<span class="dot" aria-hidden="true"></span></p>
+        <p class="say say-l" set:html={rich(k("heroLeft"))} />
+        <div class="object">
+          <StarLogo class="hero-logo" />
+          <h1 class="name">
+            <span class="name-en" lang="en">One <em>of</em> One</span>
+            <span class="name-cn" lang="zh-Hans">{k("cn")}</span>
+          </h1>
+        </div>
+        <p class="say say-r" set:html={rich(k("heroRight"))} />
+      </section>
+
+      <section class="sheet band" data-reveal>
+        <p class="phrase" lang="zh-Hans">
+          {[...k("phrase")].map((ch) => <span class="glyph">{ch}</span>)}
+        </p>
+        <p class="gloss"><em>{k("phraseGloss")}</em></p>
+        <p class="lead quiet band-intro">{k("intro")}</p>
+      </section>
+
+      <section id="idea" class="sheet" data-section="oms-loop" aria-labelledby="idea-h" data-reveal>
+        <header class="sheet-head">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("ideaHeading")}</p>
+          <h2 id="idea-h" class="title" set:html={rich(k("ideaTitle"))} />
+        </header>
+        <ol class="points" role="list">
+          {
+            IDEAS.map((p, i) => (
+              <li>
+                <span class="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3>{k(`${p}Title`)}</h3>
+                <p>{k(`${p}Body`)}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="custom">
+          <h3>{k("customTitle")}</h3>
+          <ul role="list">
+            {CUSTOM.map((c) => <li><span class="dot" aria-hidden="true" />{k(c)}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="speak" class="sheet speak" data-section="oms-kept" aria-labelledby="speak-h" data-reveal>
+        <div class="speak-text">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("speakHeading")}</p>
+          <h2 id="speak-h" class="title" set:html={rich(k("speakTitle"))} />
+          <p class="lead quiet">{k("speakBody")}</p>
+        </div>
+        <ul class="bubbles" role="list" lang="zh-Hans">
+          {BUBBLES.map((b, i) => <li class:list={["bubble", `bubble-${i + 1}`]}>{k(b)}</li>)}
+        </ul>
+      </section>
+
+      <section id="parents" class="sheet dark parents" data-section="oms-teacher" aria-labelledby="parents-h" data-reveal>
+        <div class="parents-text">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("parentsHeading")}</p>
+          <h2 id="parents-h" class="title">{k("parentsTitle")}</h2>
+        </div>
+        <ol class="report" role="list">
+          {
+            REPORT.map((r, i) => (
+              <li>
+                <span class="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {k(r)}
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="sheet teachers" aria-labelledby="teachers-h" data-reveal>
+        <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("teachersHeading")}</p>
+        <h2 id="teachers-h" class="title" set:html={rich(k("teachersTitle"))} />
+        <p class="lead quiet">{k("teachersBody")}</p>
+      </section>
+
+      <section id="when" class="sheet when" data-section="oms-open" aria-labelledby="when-h" data-reveal>
+        <header class="sheet-head">
+          <h2 id="when-h" class="label meta"><span class="dot" aria-hidden="true"></span>{k("whenHeading")}</h2>
+        </header>
+        <dl class="facts">
+          {
+            FACTS.map((f) => (
+              <div class="fact">
+                <dt>{k(f)}</dt>
+                <dd>{k(`${f}V`)}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="next">
+          <h3>{k("nextTitle")}</h3>
+          <p>{k("nextBody")}</p>
+        </div>
+      </section>
+
+      <section class="sheet poster" aria-labelledby="poster-h" data-reveal>
+        <div class="poster-art">
+          <img src="/onemore-star/poster.webp" width="1242" height="1656" alt={k("posterAlt")} loading="lazy" decoding="async" />
+        </div>
+        <div class="poster-text">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("posterHeading")}</p>
+          <h2 id="poster-h" class="title">{k("posterTitle")}</h2>
+          <div class="logo-card">
+            <StarLogo class="card-logo" />
+            <p class="small">{k("logoBody")}</p>
+          </div>
+          <a class="button ghost" href="/onemore-star/poster.png" download="onemore-star-poster.png">
+            <Icon name="download" size={18} />
+            {k("posterDownload")}
+          </a>
+        </div>
+      </section>
+
+      <section id="join" class="sheet closing" data-section="oms-join" aria-labelledby="join-h" data-reveal>
+        <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("joinHeading")}</p>
+        <h2 id="join-h" class="title title-xl" set:html={rich(k("joinTitle"))} />
+        <p class="lead quiet">{k("joinBody")}</p>
+        <a class="button" href={`mailto:${SITE.email}`} data-track-email="mailto">
+          <Icon name="mail" size={20} />
+          {k("joinButton")}
+        </a>
+      </section>
+    </div>
+
+    <nav class="pp-dock" aria-label={k("dock")}>
+      {
+        DOCK.map((d) => (
+          <a href={d.href} class:list={[d.main && "dock-main"]}>
+            {d.main && <span class="dot" aria-hidden="true" />}
+            {d.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</Base>
+
+<style>
+  /* ---------- palette: one block per subject ---------- */
+  .oms[data-subject="chinese"] {
+    --paper: var(--oms-paper);
+    --ink: var(--oms-ink);
+    --ink-2: var(--oms-ink-2);
+    --hair: var(--oms-line);
+    --dock-dot: var(--oms-coral);
+    color: var(--ink);
+  }
+  .oms[data-subject="chinese"] .pp {
+    --pp-ground: var(--oms-ground);
+    --pp-accent: var(--oms-coral);
+    --pp-accent-ink: var(--oms-coral-ink);
+    --pp-shadow: var(--oms-navy);
+    --pp-dark: var(--oms-navy);
+    --pp-dark-ink: var(--oms-navy-ink);
+    --pp-dark-ink-2: var(--oms-navy-ink-2);
+  }
+
+  /* ---------- type: plain sans headlines, the warm words in an italic serif (Song in Chinese) ---------- */
+  .oms .title,
+  .oms .gloss,
+  .oms .custom h3,
+  .oms .points h3,
+  .oms .next h3,
+  .oms .fact dd {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .oms .fact dd,
+  .oms .points h3 {
+    font-weight: 500;
+  }
+  .oms :global(.title em),
+  .oms :global(.say em),
+  .oms .gloss em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  :lang(zh-Hans) .oms .title,
+  :lang(zh-Hans) .oms .gloss,
+  :lang(zh-Hans) .oms .custom h3,
+  :lang(zh-Hans) .oms .points h3,
+  :lang(zh-Hans) .oms .next h3,
+  :lang(zh-Hans) .oms .fact dd {
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+  :lang(zh-Hans) .oms :global(.title em),
+  :lang(zh-Hans) .oms :global(.say em),
+  :lang(zh-Hans) .oms .gloss em {
+    font-family: var(--cn-display);
+    font-style: normal;
+    font-weight: 900;
+    letter-spacing: 0;
+  }
+  .oms {
+    --cn-display: "Noto Serif SC", "Songti SC", "STSong", serif;
+  }
+  .oms :global(.pp-dock a) {
+    color: var(--oms-ink-2);
+  }
+  .oms :global(.pp-dock .dock-main) {
+    color: var(--oms-paper);
+  }
+
+  /* ---------- the subject bar ---------- */
+  .subjects {
+    list-style: none;
+    margin: 0 0 4px;
+    padding: 0 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+  }
+  :lang(zh-Hans) .subjects {
+    font-family: var(--font-zh);
+    font-size: 15px;
+  }
+  .subject {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    color: var(--oms-ink-2);
+  }
+  .subject.is-open {
+    background: var(--oms-paper);
+    color: var(--oms-ink);
+  }
+  .subject-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--oms-coral);
+  }
+  .subject-maths .subject-dot {
+    background: var(--oms-maths);
+  }
+  .subject-cs .subject-dot {
+    background: var(--oms-cs);
+  }
+  .subject-art .subject-dot {
+    background: var(--oms-art);
+  }
+  .subject-when {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oms-ink-2);
+  }
+
+  /* ---------- hero ---------- */
+  .oms .hero::before {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    color: color-mix(in srgb, var(--oms-lilac) 16%, transparent);
+  }
+  .oms .hero::after {
+    font-family: "Newsreader Variable", var(--cn-display);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.04em;
+    color: color-mix(in srgb, var(--oms-coral) 16%, transparent);
+  }
+  :lang(zh-Hans) .oms .hero::before,
+  :lang(zh-Hans) .oms .hero::after {
+    font-style: normal;
+    letter-spacing: 0;
+    font-size: clamp(96px, 20vw, 330px);
+  }
+  :lang(zh-Hans) .oms .hero::after {
+    font-family: var(--cn-display);
+    font-weight: 900;
+  }
+  .oms :global(.hero-logo) {
+    width: clamp(240px, 30vw, 440px);
+  }
+  /* The tiles bob gently, one after another; the star tile twinkles. */
+  .oms :global(.hero-logo .tile) {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: bob 2.4s ease-in-out 2.2s infinite;
+  }
+  .oms :global(.hero-logo .tile-2) {
+    animation-delay: 2.5s;
+  }
+  .oms :global(.hero-logo .tile-star) {
+    animation: twinkle 2.4s ease-in-out 2.2s infinite;
+  }
+  @keyframes bob {
+    50% {
+      translate: 0 -8px;
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      rotate: 0deg;
+      scale: 1;
+    }
+    50% {
+      rotate: 8deg;
+      scale: 1.06;
+    }
+  }
+  /* One stroke is written, then the other; the star arrives last. */
+  .oms :global(.hero-logo .stroke) {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: write 700ms var(--ease) 300ms both;
+  }
+  .oms :global(.hero-logo .stroke-2) {
+    animation-delay: 1000ms;
+  }
+  .oms :global(.hero-logo .star) {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: pop 500ms var(--ease) 1700ms both;
+  }
+  @keyframes write {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.2;
+    }
+    70% {
+      scale: 1.2;
+    }
+  }
+  .name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--s-2);
+  }
+  .name-en {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: clamp(34px, 4.2vw, 60px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .name-en em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 72;
+    color: var(--oms-coral-ink);
+    padding-inline: 0.06em;
+  }
+  .motto {
+    margin-top: 4px;
+    font-size: 15px;
+    color: var(--oms-ink-2);
+  }
+  .name-cn {
+    font-family: var(--cn-display);
+    font-weight: 900;
+    font-size: clamp(20px, 2vw, 28px);
+    letter-spacing: 0.3em;
+    margin-right: -0.3em;
+    color: var(--oms-coral-ink);
+  }
+
+  /* ---------- band: the four characters, each in its practice square ---------- */
+  .band {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--s-3);
+  }
+  .phrase {
+    display: flex;
+    gap: clamp(6px, 1.2vw, 16px);
+    font-family: var(--cn-display);
+    font-weight: 900;
+    font-size: clamp(52px, 12.5vw, 200px);
+    line-height: 1;
+  }
+  /* Four squares, four colours: each child is a different colour. */
+  .glyph {
+    --c: var(--oms-coral);
+    --tint: var(--oms-coral-tint);
+    display: grid;
+    place-items: center;
+    width: 1.3em;
+    height: 1.3em;
+    border: 3px solid var(--c);
+    border-radius: 0.18em;
+    color: var(--oms-ink);
+    background:
+      linear-gradient(color-mix(in srgb, var(--c) 35%, transparent), color-mix(in srgb, var(--c) 35%, transparent)) 50% 0 / 2px 100% no-repeat,
+      linear-gradient(color-mix(in srgb, var(--c) 35%, transparent), color-mix(in srgb, var(--c) 35%, transparent)) 0 50% / 100% 2px no-repeat,
+      var(--tint);
+    rotate: -2deg;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  .glyph:nth-child(2) {
+    animation-delay: 0.3s;
+    --c: var(--oms-lilac);
+    --tint: var(--oms-lilac-tint);
+    rotate: 1.5deg;
+    translate: 0 0.06em;
+  }
+  .glyph:nth-child(3) {
+    animation-delay: 0.6s;
+    --c: var(--oms-mint);
+    --tint: var(--oms-mint-tint);
+    rotate: -1deg;
+  }
+  .glyph:nth-child(4) {
+    animation-delay: 0.9s;
+    --c: var(--oms-gold);
+    --tint: var(--oms-gold-tint);
+    rotate: 2deg;
+    translate: 0 0.04em;
+  }
+  .gloss {
+    font-size: clamp(24px, 3vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .band-intro {
+    max-width: 32em;
+  }
+
+  /* ---------- ideas: each one gets its colour on the rule above it ---------- */
+  .oms .points li {
+    border-top: 3px solid var(--oms-coral);
+  }
+  .oms .points li:nth-child(2) {
+    border-top-color: var(--oms-lilac);
+  }
+  .oms .points li:nth-child(3) {
+    border-top-color: var(--oms-mint);
+  }
+  .oms .points li:nth-child(4) {
+    border-top-color: var(--oms-gold);
+  }
+
+  /* ---------- everything custom ---------- */
+  .custom {
+    margin-top: var(--s-4);
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: 22px;
+    background: var(--oms-ground);
+    display: grid;
+    gap: var(--s-3);
+  }
+  .custom h3 {
+    font-size: clamp(26px, 3.4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  :lang(zh-Hans) .custom h3 {
+    line-height: 1.25;
+  }
+  .custom ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .custom li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--oms-paper);
+    font-size: var(--t-body);
+  }
+  .custom li:nth-child(2) .dot {
+    background: var(--oms-lilac);
+  }
+  .custom li:nth-child(3) .dot {
+    background: var(--oms-mint);
+  }
+  .custom li:nth-child(4) .dot {
+    background: var(--oms-gold);
+  }
+
+  /* ---------- speaking ---------- */
+  .speak {
+    display: grid;
+    gap: var(--s-5);
+    align-items: center;
+  }
+  .speak-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .bubbles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 28px);
+    font-family: var(--cn-display);
+    font-weight: 900;
+    font-size: clamp(24px, 3vw, 44px);
+    line-height: 1.2;
+  }
+  .bubble {
+    position: relative;
+    padding: 0.8em 1em;
+    border-radius: 1.2em 1.2em 1.2em 0.2em;
+    background: var(--oms-lilac-tint);
+    color: var(--oms-ink);
+    justify-self: start;
+    align-self: start;
+    white-space: nowrap;
+  }
+  .bubble-btn {
+    all: unset;
+    cursor: pointer;
+    display: block;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bubble:has(.bubble-btn:focus-visible) {
+    outline: 3px solid var(--oms-lilac-ink);
+    outline-offset: 3px;
+  }
+  .bubble.boing-a {
+    animation: boing-a 600ms var(--ease);
+  }
+  .bubble.boing-b {
+    animation: boing-b 600ms var(--ease);
+  }
+  @keyframes boing-a {
+    30% {
+      scale: 1.15 0.88;
+    }
+    60% {
+      scale: 0.94 1.08;
+    }
+  }
+  @keyframes boing-b {
+    30% {
+      scale: 1.15 0.88;
+    }
+    60% {
+      scale: 0.94 1.08;
+    }
+  }
+  .bubble-4 {
+    background: var(--oms-gold-tint);
+  }
+  .bubble-2,
+  .bubble-3 {
+    background: var(--oms-coral-ink);
+    color: var(--oms-paper);
+    border-radius: 1.2em 1.2em 0.2em 1.2em;
+    justify-self: end;
+  }
+  .bubble-3 {
+    background: var(--oms-lilac-ink);
+  }
+  .bubble-2 {
+    margin-top: 1.2em;
+  }
+  .bubble-3 {
+    order: 4;
+    margin-top: 0.4em;
+  }
+  @media (min-width: 960px) {
+    .speak {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: var(--s-6);
+    }
+  }
+
+  /* ---------- parents: the report card ---------- */
+  .parents {
+    display: grid;
+    gap: var(--s-5);
+    align-items: center;
+  }
+  .parents-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .parents-text .small {
+    max-width: 30em;
+  }
+  .report {
+    list-style: none;
+    margin: 0;
+    padding: clamp(20px, 3vw, 40px);
+    border-radius: 20px;
+    background: var(--oms-paper);
+    color: var(--oms-ink);
+    transform: rotate(1.5deg);
+    font-size: var(--t-lead);
+    line-height: 1.3;
+  }
+  .report li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-2);
+    padding-block: 16px;
+    border-top: 1px dashed var(--oms-line);
+  }
+  .report li:first-child {
+    border-top: 0;
+  }
+  .oms .report .num {
+    color: var(--oms-coral-ink);
+  }
+  @media (min-width: 960px) {
+    .parents {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: var(--s-6);
+    }
+  }
+
+  /* ---------- teachers ---------- */
+  .teachers {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+
+  /* ---------- when and where ---------- */
+  .facts {
+    margin: 0;
+  }
+  .fact {
+    display: grid;
+    gap: 4px var(--s-4);
+    padding-block: 20px;
+    border-top: 1px solid var(--hair);
+  }
+  .fact dt {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    padding-top: 0.5em;
+  }
+  :lang(zh-Hans) .fact dt {
+    font-family: var(--font-zh);
+    font-size: 15px;
+  }
+  .fact dd {
+    margin: 0;
+    font-size: var(--t-h2);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    max-width: 26em;
+  }
+  @media (min-width: 720px) {
+    .fact {
+      grid-template-columns: 12em 1fr;
+    }
+  }
+  .next {
+    margin-top: var(--s-4);
+    padding: var(--s-3);
+    border-radius: 18px;
+    background: var(--oms-mint-tint);
+    display: grid;
+    gap: 6px;
+    max-width: 44em;
+  }
+  .next h3 {
+    font-size: var(--t-h2);
+    line-height: 1.2;
+  }
+  .next p {
+    color: var(--ink-2);
+  }
+
+  /* ---------- logo and poster ---------- */
+  .poster {
+    display: grid;
+    gap: var(--s-5);
+    align-items: center;
+  }
+  .poster-art {
+    justify-self: center;
+    width: min(440px, 100%);
+    transform: rotate(-2.5deg);
+    box-shadow: 0 40px 60px -34px color-mix(in srgb, var(--oms-navy) 55%, transparent);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 500ms var(--ease);
+  }
+  .poster-art:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+  .poster-art img {
+    width: 100%;
+    height: auto;
+  }
+  .poster-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-3);
+  }
+  .logo-card {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-3);
+    border: 1px solid var(--hair);
+    border-radius: 18px;
+    max-width: 34em;
+  }
+  .logo-marks {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .oms :global(.card-logo) {
+    width: 168px;
+  }
+  .icons {
+    display: flex;
+    align-items: end;
+    gap: 12px;
+  }
+  .oms :global(.icon-64) {
+    width: 64px;
+  }
+  .oms :global(.icon-32) {
+    width: 32px;
+  }
+  @media (max-width: 560px) {
+    .logo-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  @media (min-width: 900px) {
+    .poster {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--s-6);
+    }
+  }
+
+  /* ---------- the game ---------- */
+  .game {
+    display: grid;
+    gap: var(--s-5);
+    align-items: center;
+  }
+  .game-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .game-stars {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 30px;
+    line-height: 1;
+  }
+  .game-star {
+    color: var(--oms-line);
+    transition: color 300ms var(--ease);
+  }
+  .game-star.is-on {
+    color: var(--oms-gold);
+    animation: pop 500ms var(--ease);
+  }
+  .game-count {
+    margin-left: 8px;
+    font-size: 15px;
+    color: var(--oms-ink-2);
+  }
+  .game-card {
+    padding: clamp(20px, 4vw, 40px);
+    border-radius: 26px;
+    background: var(--oms-ground);
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    touch-action: manipulation;
+  }
+  .game-rounds {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .game-rounds li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--oms-paper);
+  }
+  .game-word {
+    font-family: var(--cn-display);
+    font-weight: 900;
+    font-size: 22px;
+  }
+  .game-pinyin {
+    color: var(--oms-ink-2);
+    font-size: 15px;
+  }
+  .game-card :global(.g-top) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--oms-ink-2);
+  }
+  .game-card :global(.g-skip) {
+    all: unset;
+    cursor: pointer;
+    padding: 10px 4px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .game-card :global(.g-pic) {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .game-card :global(.g-emoji) {
+    display: grid;
+    place-items: center;
+    width: 92px;
+    height: 92px;
+    flex: none;
+    border-radius: 22px;
+    background: var(--oms-paper);
+    font-size: 54px;
+    line-height: 1;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  .game-card :global(.g-hint) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .game-card :global(.g-pinyin) {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .game-card :global(.g-meaning) {
+    color: var(--oms-ink-2);
+  }
+  .game-card :global(.g-slots),
+  .game-card :global(.g-tiles) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .game-card :global(.g-slot) {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    border: 3px dashed var(--oms-lilac);
+    background:
+      linear-gradient(var(--oms-line), var(--oms-line)) 50% 0 / 2px 100% no-repeat,
+      linear-gradient(var(--oms-line), var(--oms-line)) 0 50% / 100% 2px no-repeat,
+      var(--oms-paper);
+    font-family: var(--cn-display);
+    font-weight: 900;
+    font-size: 44px;
+    line-height: 1;
+  }
+  .game-card :global(.g-slot.is-filled) {
+    border-style: solid;
+    border-color: var(--oms-coral);
+    animation: pop 400ms var(--ease);
+  }
+  .game-card :global(.g-tile) {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--oms-paper);
+    box-shadow: 0 6px 0 var(--oms-line);
+    font-family: var(--cn-display);
+    font-weight: 900;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--oms-ink);
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      translate 120ms var(--ease),
+      box-shadow 120ms var(--ease),
+      opacity 200ms;
+  }
+  .game-card :global(.g-tile:active) {
+    translate: 0 4px;
+    box-shadow: 0 2px 0 var(--oms-line);
+  }
+  .game-card :global(.g-tile:focus-visible),
+  .game-card :global(.g-btn:focus-visible),
+  .game-card :global(.g-skip:focus-visible) {
+    outline: 3px solid var(--oms-lilac-ink);
+    outline-offset: 3px;
+  }
+  .game-card :global(.g-tile.is-used) {
+    opacity: 0.25;
+    pointer-events: none;
+  }
+  .game-card :global(.g-tile.is-wrong) {
+    animation: shake 360ms;
+  }
+  @keyframes shake {
+    20%,
+    60% {
+      translate: -6px 0;
+    }
+    40%,
+    80% {
+      translate: 6px 0;
+    }
+  }
+  .game-card :global(.g-say) {
+    min-height: 1.5em;
+    font-size: 17px;
+  }
+  .game-card :global(.g-say.is-right) {
+    color: var(--oms-mint-ink);
+    font-weight: 600;
+  }
+  .game-card :global(.g-say.is-wrong) {
+    color: var(--oms-coral-ink);
+  }
+  .game-card :global(.g-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .game-card :global(.g-btn) {
+    all: unset;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--oms-paper);
+    color: var(--oms-ink);
+    font-weight: 600;
+  }
+  .game-card :global(.g-btn.is-main) {
+    background: var(--oms-lilac-ink);
+    color: var(--oms-paper);
+  }
+  .game-card :global(.g-big-star) {
+    font-size: 96px;
+    line-height: 1;
+    color: var(--oms-gold);
+    animation: pop 700ms var(--ease);
+  }
+  .game-card :global(.g-done-title) {
+    font-size: clamp(26px, 3.4vw, 40px);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  @media (min-width: 960px) {
+    .game {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--s-6);
+    }
+  }
+
+  /* ---------- join: the form and the head teacher ---------- */
+  .join {
+    display: grid;
+    gap: var(--s-5);
+    align-items: start;
+  }
+  .join-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .teacher-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    align-items: center;
+    padding: 18px;
+    border-radius: 20px;
+    background: var(--oms-lilac-tint);
+    max-width: 30em;
+  }
+  .oms :global(.teacher-mark) {
+    width: 48px;
+  }
+  .teacher-name {
+    font-weight: 600;
+  }
+  .teacher-say {
+    grid-column: 1 / -1;
+    padding: 12px 16px;
+    border-radius: 16px 16px 16px 4px;
+    background: var(--oms-paper);
+  }
+  .join-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(20px, 4vw, 40px);
+    border-radius: 26px;
+    background: var(--oms-ground);
+  }
+  .form-title {
+    font-size: var(--t-h2);
+    font-weight: 600;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7em;
+    gap: 12px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 15px;
+    color: var(--oms-ink-2);
+  }
+  .field input,
+  .field textarea {
+    font: inherit;
+    font-size: 17px;
+    color: var(--oms-ink);
+    background: var(--oms-paper);
+    border: 2px solid var(--oms-line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    min-height: 48px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .field textarea {
+    resize: vertical;
+  }
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: 3px solid var(--oms-lilac-ink);
+    outline-offset: 1px;
+  }
+  .field textarea::placeholder {
+    color: var(--oms-ink-2);
+  }
+  .modes {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .modes legend {
+    font-size: 15px;
+    color: var(--oms-ink-2);
+    margin-bottom: 6px;
+    padding: 0;
+  }
+  .mode input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .mode span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--oms-paper);
+    cursor: pointer;
+  }
+  .mode input:checked + span {
+    background: var(--oms-navy);
+    color: var(--oms-navy-ink);
+  }
+  .mode input:focus-visible + span {
+    outline: 3px solid var(--oms-lilac-ink);
+    outline-offset: 2px;
+  }
+  .send {
+    align-self: flex-start;
+  }
+  .teacher-card .small,
+  .form-note {
+    color: var(--oms-ink-2);
+  }
+  .form-note a {
+    color: var(--oms-lilac-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 960px) {
+    .join {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--s-6);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .oms :global(.hero-logo .stroke),
+    .oms :global(.hero-logo .star),
+    .oms :global(.hero-logo .tile),
+    .glyph,
+    .bubble,
+    .game-star,
+    .game-card :global(*) {
+      animation: none !important;
+    }
+    .poster-art {
+      transition: none;
+    }
+  }
+</style>
