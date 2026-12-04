@@ -72,7 +72,7 @@ const DOCK = [
         <div class="object">
           <OooLogo class="hero-logo" />
           <h1 class="name">
-            <span class="name-en" lang="en">{k("title")}</span>
+            <span class="name-en" lang="en">One <em>of</em> One</span>
             <span class="name-cn" lang="zh-Hans">{k("cn")}</span>
           </h1>
         </div>
@@ -218,17 +218,58 @@ const DOCK = [
     --ink: var(--ooo-ink);
     --ink-2: var(--ooo-ink-2);
     --hair: var(--ooo-line);
-    --dock-dot: var(--ooo-rose);
+    --dock-dot: var(--ooo-coral);
     color: var(--ink);
   }
   .ooo[data-subject="chinese"] .pp {
     --pp-ground: var(--ooo-ground);
-    --pp-accent: var(--ooo-rose);
-    --pp-accent-ink: var(--ooo-rose-ink);
-    --pp-shadow: var(--ooo-plum);
-    --pp-dark: var(--ooo-plum);
-    --pp-dark-ink: var(--ooo-plum-ink);
-    --pp-dark-ink-2: var(--ooo-plum-ink-2);
+    --pp-accent: var(--ooo-coral);
+    --pp-accent-ink: var(--ooo-coral-ink);
+    --pp-shadow: var(--ooo-navy);
+    --pp-dark: var(--ooo-navy);
+    --pp-dark-ink: var(--ooo-navy-ink);
+    --pp-dark-ink-2: var(--ooo-navy-ink-2);
+  }
+
+  /* ---------- type: plain sans headlines, the warm words in an italic serif (Song in Chinese) ---------- */
+  .ooo .title,
+  .ooo .gloss,
+  .ooo .custom h3,
+  .ooo .points h3,
+  .ooo .next h3,
+  .ooo .fact dd {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .ooo .fact dd,
+  .ooo .points h3 {
+    font-weight: 500;
+  }
+  .ooo :global(.title em),
+  .ooo :global(.say em),
+  .ooo .gloss em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  :lang(zh-Hans) .ooo .title,
+  :lang(zh-Hans) .ooo .gloss,
+  :lang(zh-Hans) .ooo .custom h3,
+  :lang(zh-Hans) .ooo .points h3,
+  :lang(zh-Hans) .ooo .next h3,
+  :lang(zh-Hans) .ooo .fact dd {
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+  :lang(zh-Hans) .ooo :global(.title em),
+  :lang(zh-Hans) .ooo :global(.say em),
+  :lang(zh-Hans) .ooo .gloss em {
+    font-family: var(--cn-display);
+    font-style: normal;
+    font-weight: 900;
+    letter-spacing: 0;
   }
   .ooo {
     --cn-display: "Noto Serif SC", "Songti SC", "STSong", serif;
@@ -272,7 +313,7 @@ const DOCK = [
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: var(--ooo-rose);
+    background: var(--ooo-coral);
   }
   .subject-maths .subject-dot {
     background: var(--ooo-maths);
@@ -291,19 +332,28 @@ const DOCK = [
   }
 
   /* ---------- hero ---------- */
-  .ooo .hero::before,
+  .ooo .hero::before {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    color: color-mix(in srgb, var(--ooo-sky) 16%, transparent);
+  }
   .ooo .hero::after {
     font-family: "Newsreader Variable", var(--cn-display);
-    font-weight: 900;
+    font-weight: 400;
     font-style: italic;
     letter-spacing: -0.04em;
-    color: color-mix(in srgb, var(--ooo-rose) 11%, transparent);
+    color: color-mix(in srgb, var(--ooo-coral) 16%, transparent);
   }
   :lang(zh-Hans) .ooo .hero::before,
   :lang(zh-Hans) .ooo .hero::after {
     font-style: normal;
     letter-spacing: 0;
     font-size: clamp(96px, 20vw, 330px);
+  }
+  :lang(zh-Hans) .ooo .hero::after {
+    font-family: var(--cn-display);
+    font-weight: 900;
   }
   .ooo :global(.hero-logo) {
     width: clamp(220px, 26vw, 400px);
@@ -344,12 +394,22 @@ const DOCK = [
     margin-top: var(--s-2);
   }
   .name-en {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: clamp(34px, 4.2vw, 60px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .name-en em {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: clamp(36px, 4.4vw, 64px);
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: -0.01em;
     font-variation-settings: "opsz" 72;
+    color: var(--ooo-coral-ink);
+    padding-inline: 0.06em;
   }
   .name-cn {
     font-family: var(--cn-display);
@@ -357,7 +417,7 @@ const DOCK = [
     font-size: clamp(20px, 2vw, 28px);
     letter-spacing: 0.3em;
     margin-right: -0.3em;
-    color: var(--ooo-rose-ink);
+    color: var(--ooo-coral-ink);
   }
 
   /* ---------- band: the four characters, each in its practice square ---------- */
@@ -376,16 +436,39 @@ const DOCK = [
     font-size: clamp(52px, 12.5vw, 200px);
     line-height: 1;
   }
+  /* Four squares, four colours: each child is a different colour. */
   .glyph {
+    --c: var(--ooo-coral);
+    --tint: var(--ooo-coral-tint);
     display: grid;
     place-items: center;
     width: 1.3em;
     height: 1.3em;
-    border: 3px solid var(--ooo-rose);
-    border-radius: 0.12em;
+    border: 3px solid var(--c);
+    border-radius: 0.18em;
+    color: var(--ooo-ink);
     background:
-      linear-gradient(var(--ooo-line), var(--ooo-line)) 50% 0 / 2px 100% no-repeat,
-      linear-gradient(var(--ooo-line), var(--ooo-line)) 0 50% / 100% 2px no-repeat;
+      linear-gradient(color-mix(in srgb, var(--c) 35%, transparent), color-mix(in srgb, var(--c) 35%, transparent)) 50% 0 / 2px 100% no-repeat,
+      linear-gradient(color-mix(in srgb, var(--c) 35%, transparent), color-mix(in srgb, var(--c) 35%, transparent)) 0 50% / 100% 2px no-repeat,
+      var(--tint);
+    rotate: -2deg;
+  }
+  .glyph:nth-child(2) {
+    --c: var(--ooo-sky);
+    --tint: var(--ooo-sky-tint);
+    rotate: 1.5deg;
+    translate: 0 0.06em;
+  }
+  .glyph:nth-child(3) {
+    --c: var(--ooo-mint);
+    --tint: var(--ooo-mint-tint);
+    rotate: -1deg;
+  }
+  .glyph:nth-child(4) {
+    --c: var(--ooo-sun);
+    --tint: var(--ooo-sun-tint);
+    rotate: 2deg;
+    translate: 0 0.04em;
   }
   .gloss {
     font-size: clamp(24px, 3vw, 44px);
@@ -394,6 +477,20 @@ const DOCK = [
   }
   .band-intro {
     max-width: 32em;
+  }
+
+  /* ---------- ideas: each one gets its colour on the rule above it ---------- */
+  .ooo .points li {
+    border-top: 3px solid var(--ooo-coral);
+  }
+  .ooo .points li:nth-child(2) {
+    border-top-color: var(--ooo-sky);
+  }
+  .ooo .points li:nth-child(3) {
+    border-top-color: var(--ooo-mint);
+  }
+  .ooo .points li:nth-child(4) {
+    border-top-color: var(--ooo-sun);
   }
 
   /* ---------- everything custom ---------- */
@@ -411,9 +508,6 @@ const DOCK = [
     letter-spacing: -0.02em;
   }
   :lang(zh-Hans) .custom h3 {
-    font-family: var(--cn-display);
-    font-weight: 900;
-    letter-spacing: 0;
     line-height: 1.25;
   }
   .custom ul {
@@ -433,6 +527,15 @@ const DOCK = [
     border-radius: 999px;
     background: var(--ooo-paper);
     font-size: var(--t-body);
+  }
+  .custom li:nth-child(2) .dot {
+    background: var(--ooo-sky);
+  }
+  .custom li:nth-child(3) .dot {
+    background: var(--ooo-mint);
+  }
+  .custom li:nth-child(4) .dot {
+    background: var(--ooo-sun);
   }
 
   /* ---------- speaking ---------- */
@@ -462,16 +565,24 @@ const DOCK = [
     position: relative;
     padding: 0.8em 1em;
     border-radius: 1.2em 1.2em 1.2em 0.2em;
-    background: var(--ooo-ground);
+    background: var(--ooo-sky-tint);
     color: var(--ooo-ink);
     justify-self: start;
+    align-self: start;
+    white-space: nowrap;
+  }
+  .bubble-4 {
+    background: var(--ooo-sun-tint);
   }
   .bubble-2,
   .bubble-3 {
-    background: var(--ooo-rose-ink);
+    background: var(--ooo-coral-ink);
     color: var(--ooo-paper);
     border-radius: 1.2em 1.2em 0.2em 1.2em;
     justify-self: end;
+  }
+  .bubble-3 {
+    background: var(--ooo-sky-ink);
   }
   .bubble-2 {
     margin-top: 1.2em;
@@ -523,7 +634,7 @@ const DOCK = [
     border-top: 0;
   }
   .ooo .report .num {
-    color: var(--ooo-rose-ink);
+    color: var(--ooo-coral-ink);
   }
   @media (min-width: 960px) {
     .parents {
@@ -577,7 +688,7 @@ const DOCK = [
     margin-top: var(--s-4);
     padding: var(--s-3);
     border-radius: 18px;
-    background: color-mix(in srgb, var(--ooo-ground) 55%, var(--ooo-paper));
+    background: var(--ooo-mint-tint);
     display: grid;
     gap: 6px;
     max-width: 44em;
@@ -600,7 +711,7 @@ const DOCK = [
     justify-self: center;
     width: min(440px, 100%);
     transform: rotate(-2.5deg);
-    box-shadow: 0 40px 60px -34px color-mix(in srgb, var(--ooo-plum) 60%, transparent);
+    box-shadow: 0 40px 60px -34px color-mix(in srgb, var(--ooo-navy) 55%, transparent);
     border-radius: 10px;
     overflow: hidden;
     transition: transform 500ms var(--ease);

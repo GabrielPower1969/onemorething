@@ -27,14 +27,22 @@
         src: url("../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2") format("woff2-variations");
       }
       :root {
-        --ground: #fbdde6;
-        --paper: #fffaf7;
-        --line: #f8c9d6;
-        --rose: #ef5b8b;
-        --rose-ink: #b4235a;
-        --gold: #e7b54f;
-        --ink: #3a1f2b;
-        --ink-2: #7a5565;
+        --ground: #f2ede6;
+        --paper: #fffdf9;
+        --line: #e6dfd5;
+        --coral: #f2697e;
+        --coral-ink: #c2334f;
+        --coral-tint: #fde3e5;
+        --sky: #5aa9e6;
+        --sky-ink: #1f6aa8;
+        --sky-tint: #dcecfa;
+        --mint: #5cc6a7;
+        --mint-tint: #d9f2e9;
+        --sun: #ffc23d;
+        --sun-tint: #fff1c9;
+        --ink: #1f2544;
+        --ink-2: #5b6180;
+        --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       }
       * {
         box-sizing: border-box;
@@ -64,7 +72,7 @@
       .ghost {
         position: absolute;
         font: 900 46em/0.8 "Noto Serif SC";
-        color: rgba(239, 91, 139, 0.09);
+        color: rgba(242, 105, 126, 0.09);
         white-space: nowrap;
         left: -0.06em;
         bottom: 0.1em;
@@ -77,7 +85,7 @@
         display: flex;
         align-items: center;
         gap: 0.6em;
-        font: 400 2em/1 "Noto Serif SC";
+        font: 500 2em/1 var(--sans);
         letter-spacing: 0.12em;
       }
       .tab {
@@ -95,26 +103,49 @@
         width: 0.62em;
         height: 0.62em;
         border-radius: 50%;
-        background: var(--rose);
+        background: var(--coral);
       }
       .cells {
         position: relative;
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 0.09em;
-        font: 900 21em/1 "Noto Serif SC";
+        font: 900 18.4em/1 "Noto Serif SC";
       }
+      /* four squares, four colours: every child is a different colour */
       .cells span {
+        --c: var(--coral);
+        --t: var(--coral-tint);
+        --g: rgba(242, 105, 126, 0.4);
         display: grid;
         place-items: center;
         width: 1.32em;
         height: 1.32em;
-        border: 0.022em solid var(--rose);
-        border-radius: 0.12em;
+        border: 0.022em solid var(--c);
+        border-radius: 0.18em;
         background:
-          repeating-linear-gradient(var(--line) 0 8px, transparent 8px 16px) 50% 0 / 2px 100% no-repeat,
-          repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px) 0 50% / 100% 2px no-repeat,
-          var(--paper);
+          repeating-linear-gradient(var(--g) 0 8px, transparent 8px 16px) 50% 0 / 2px 100% no-repeat,
+          repeating-linear-gradient(90deg, var(--g) 0 8px, transparent 8px 16px) 0 50% / 100% 2px no-repeat,
+          var(--t);
+        rotate: -2deg;
+      }
+      .cells span:nth-child(2) {
+        --c: var(--sky);
+        --t: var(--sky-tint);
+        --g: rgba(90, 169, 230, 0.45);
+        rotate: 1.5deg;
+      }
+      .cells span:nth-child(3) {
+        --c: var(--mint);
+        --t: var(--mint-tint);
+        --g: rgba(92, 198, 167, 0.45);
+        rotate: -1deg;
+      }
+      .cells span:nth-child(4) {
+        --c: var(--sun);
+        --t: var(--sun-tint);
+        --g: rgba(255, 194, 61, 0.55);
+        rotate: 2deg;
       }
       .star {
         position: absolute;
@@ -122,29 +153,56 @@
         top: -0.22em;
         width: 0.4em;
         height: 0.4em;
-        background: var(--gold);
+        background: var(--sun);
         clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
       }
       .words {
         position: relative;
-        margin-top: 4.4em;
+        margin-top: 3.6em;
         display: flex;
         flex-direction: column;
         align-items: center;
       }
       .en {
+        font: 500 9.6em/0.95 var(--sans);
+        text-transform: uppercase;
+        letter-spacing: -0.035em;
+      }
+      .en em {
+        font-family: "Newsreader", serif;
         font-style: italic;
-        font-size: 11em;
-        line-height: 0.95;
-        letter-spacing: -0.03em;
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: -0.01em;
         font-variation-settings: "opsz" 72;
+        color: var(--coral-ink);
+        padding-inline: 0.05em;
       }
       .cn {
         margin-top: 0.5em;
         font: 900 4.4em/1 "Noto Serif SC";
         letter-spacing: 0.34em;
         margin-right: -0.34em;
-        color: var(--rose-ink);
+        color: var(--coral-ink);
+      }
+      .place {
+        margin-top: 1.1em;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        padding: 0.5em 1.1em;
+        border-radius: 99em;
+        background: var(--sky-tint);
+        color: var(--sky-ink);
+        font: 600 3em/1 var(--sans);
+        letter-spacing: 0.06em;
+      }
+      .place .dot {
+        background: var(--sky);
+      }
+      .place b {
+        font-weight: 400;
+        color: var(--ink-2);
       }
       .line {
         margin-top: 1.1em;
@@ -152,7 +210,7 @@
       }
       .chips {
         position: relative;
-        margin-top: 3em;
+        margin-top: 2.4em;
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
@@ -167,6 +225,15 @@
         border-radius: 99em;
         background: var(--ground);
       }
+      .chips span:nth-child(2) .dot {
+        background: var(--sky);
+      }
+      .chips span:nth-child(3) .dot {
+        background: var(--mint);
+      }
+      .chips span:nth-child(4) .dot {
+        background: var(--sun);
+      }
       .foot {
         position: relative;
         margin-top: auto;
@@ -179,7 +246,7 @@
         letter-spacing: 0.08em;
       }
       .foot span:last-child {
-        font-family: system-ui, sans-serif;
+        font-family: var(--sans);
         font-size: 0.86em;
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -211,6 +278,10 @@
       }
       .sq .line {
         font-size: 3em;
+        margin-top: 0.9em;
+      }
+      .sq .place {
+        font-size: 2.6em;
         margin-top: 0.9em;
       }
       .sq .chips {
@@ -256,7 +327,7 @@
       }
       .cover .en,
       .og .en {
-        font-size: 8.4em;
+        font-size: 7.2em;
       }
       .cover .cn,
       .og .cn {
@@ -265,6 +336,14 @@
       .cover .line,
       .og .line {
         font-size: 2.6em;
+      }
+      .cover .place,
+      .og .place {
+        font-size: 2.3em;
+        margin-top: 0.8em;
+      }
+      .cover .line {
+        display: none;
       }
       .cover .chips,
       .cover .foot,
@@ -297,17 +376,18 @@
   <body>
     <div class="sheet">
       <span class="tab"><i class="dot"></i>中文 · 第一门课</span>
-      <span class="status">基督城 · 筹备中</span>
+      <span class="status">基督城 · 线上 · 筹备中</span>
       <div class="cells"><span>因</span><span>材</span><span>施</span><span>教</span><i class="star"></i></div>
       <div class="words">
-        <p class="en">One of One</p>
+        <p class="en">One <em>of</em> One</p>
         <p class="cn">一一学堂</p>
+        <p class="place"><i class="dot"></i>基督城 <b>＋</b> 线上</p>
         <p class="line">一个孩子，一套教材。<br />一句一句，开口说中文。</p>
       </div>
       <div class="chips">
         <span><i class="dot"></i>数据定制</span><span><i class="dot"></i>教材定制</span><span><i class="dot"></i>动画定制</span><span><i class="dot"></i>课后报告</span>
       </div>
-      <div class="foot"><span>小班 · 专业老师 · 因材施教</span><span>onemorething.today/one-of-one</span></div>
+      <div class="foot"><span>小班 · 专业老师 · 基督城和线上都能上</span><span>onemorething.today/one-of-one</span></div>
     </div>
   </body>
 </html>

@@ -29,23 +29,33 @@
   --rec-record-ink: #a8301c;
 
   /*
-   * One of One (/one-of-one). One palette per subject; Chinese is the pink one. On --ooo-paper:
-   * --ooo-ink 14.6:1, --ooo-ink-2 6.2:1, --ooo-rose-ink 6.2:1. --ooo-rose and --ooo-gold are graphics only.
+   * One of One (/one-of-one). For girls and boys, leaning a little towards girls: oat ground, warm
+   * paper, navy ink, coral as the main colour, sky, mint and butter as small touches.
+   * Text on --ooo-paper: --ooo-ink 14.7:1, --ooo-ink-2 6.0:1, --ooo-coral-ink 5.3:1, --ooo-sky-ink 5.6:1
+   * (on --ooo-ground: 12.8, 5.2, 4.65, 4.9). --ooo-coral, --ooo-sky, --ooo-mint, --ooo-sun and the
+   * tints are graphics only. On --ooo-navy: --ooo-navy-ink-2 8.2:1.
    */
-  --ooo-ground: #fbdde6;
-  --ooo-paper: #fffaf7;
-  --ooo-line: #f8c9d6;
-  --ooo-rose: #ef5b8b;
-  --ooo-rose-ink: #b4235a;
-  --ooo-gold: #e7b54f;
-  --ooo-ink: #3a1f2b;
-  --ooo-ink-2: #7a5565;
-  --ooo-plum: #4a1d34;
-  --ooo-plum-ink: #fff0f4;
-  --ooo-plum-ink-2: #ecc3d0;
-  --ooo-maths: #3d6fe0;
-  --ooo-cs: #2f9e7a;
-  --ooo-art: #f0a020;
+  --ooo-ground: #f2ede6;
+  --ooo-paper: #fffdf9;
+  --ooo-line: #e6dfd5;
+  --ooo-coral: #f2697e;
+  --ooo-coral-ink: #c2334f;
+  --ooo-coral-tint: #fde3e5;
+  --ooo-sky: #5aa9e6;
+  --ooo-sky-ink: #1f6aa8;
+  --ooo-sky-tint: #dcecfa;
+  --ooo-mint: #5cc6a7;
+  --ooo-mint-tint: #d9f2e9;
+  --ooo-sun: #ffc23d;
+  --ooo-sun-tint: #fff1c9;
+  --ooo-ink: #1f2544;
+  --ooo-ink-2: #5b6180;
+  --ooo-navy: #1f2544;
+  --ooo-navy-ink: #fffdf9;
+  --ooo-navy-ink-2: #b9bfd8;
+  --ooo-maths: #5aa9e6;
+  --ooo-cs: #5cc6a7;
+  --ooo-art: #ffc23d;
 
   /* omt/space */
   --gutter: 24px;

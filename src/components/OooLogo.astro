@@ -1,7 +1,8 @@
 ---
 /**
  * One of One mark: two practice squares (田字格) with one stroke in each, which reads 一一,
- * and one small gold star. Colours come from the --ooo-* tokens. Decorative unless `label` is set.
+ * and one small star. The two squares are two different children: one coral, one sky. Colours come
+ * from the --ooo-* tokens. Decorative unless `label` is set.
  */
 interface Props {
   label?: string;
@@ -18,11 +19,11 @@ const { label, class: className } = Astro.props;
   aria-hidden={label ? undefined : "true"}
   focusable="false"
 >
-  <g class="cell">
+  <g class="cell cell-1">
     <rect x="6" y="14" width="112" height="112" rx="14"></rect>
     <path d="M62 14v112M6 70h112"></path>
   </g>
-  <g class="cell">
+  <g class="cell cell-2">
     <rect x="134" y="14" width="112" height="112" rx="14"></rect>
     <path d="M190 14v112M134 70h112"></path>
   </g>
@@ -39,8 +40,11 @@ const { label, class: className } = Astro.props;
   }
   .cell rect {
     fill: var(--ooo-paper);
-    stroke: var(--ooo-rose);
+    stroke: var(--ooo-coral);
     stroke-width: 4;
+  }
+  .cell-2 rect {
+    stroke: var(--ooo-sky);
   }
   .cell path {
     fill: none;
@@ -49,9 +53,12 @@ const { label, class: className } = Astro.props;
     stroke-dasharray: 5 5;
   }
   .stroke {
-    fill: var(--ooo-rose);
+    fill: var(--ooo-coral);
+  }
+  .stroke-2 {
+    fill: var(--ooo-sky);
   }
   .star {
-    fill: var(--ooo-gold);
+    fill: var(--ooo-sun);
   }
 </style>
