@@ -1,0 +1,83 @@
+# readme-kit spec · personal-brand repo: Klein blue + gold (owner palette); paper/ink from src/styles/tokens.css
+name: onemorething.today
+kicker: Personal site · Astro on Cloudflare
+glyph: "1+"
+tagline: Gabriel Chen's homepage, portfolio and blog. Quiet serif pages in English and Chinese, a private admin, no cookies.
+tags: [English + 中文, Astro 7, Cloudflare Workers, D1 + R2, no cookies, strict CSP]
+colors:
+  primary: "#002FA7"
+  accent: "#FFC400"
+  background: "#fafaf7"
+  ink: "#111111"
+
+architecture:
+  title: Every request goes through one small Worker
+  columns:
+    - title: Who asks
+      arrow: HTTPS
+      items:
+        - {name: Visitor, note: "English at /, Chinese at /zh/. Phone or desktop."}
+        - {name: Gabriel at /admin, note: "Writes posts. Cloudflare Access checks who he is first."}
+        - {name: Feed readers + search, note: "Read /rss.xml and /sitemap.xml in both languages"}
+    - title: Cloudflare Worker
+      arrow: reads
+      items:
+        - {name: src/worker.ts, note: "The front door. Redirects www and http, then hands over to Astro", highlight: true}
+        - {name: Astro pages + views, note: "Build the HTML from the words in src/i18n"}
+        - {name: middleware.ts, note: "Locks /admin: valid Access token or 403"}
+        - {name: lib/secure.ts, note: "Adds the security headers to every answer"}
+    - title: Storage
+      items:
+        - {name: D1 (SQLite), note: "Posts, both languages, and anonymous visit counts", highlight: true}
+        - {name: R2, note: "Cover pictures for posts and videos"}
+        - {name: Static files, note: "Fonts, icons, project images. All self-hosted"}
+        - {name: wrangler.jsonc, note: "Names the database, bucket, domains and rate limits"}
+  caption: Nothing loads from Google or any tracker. Fonts, pictures and analytics are all first-party.
+
+flow:
+  title: One page view, start to finish
+  steps:
+    - {title: Request, text: "A browser asks for onemorething.today/zh/."}
+    - {title: Front door, text: "worker.ts sends www and http to the one real address."}
+    - {title: Build, text: "Astro fills the Chinese view with zh.ts words and posts from D1."}
+    - {title: Lock up, text: "secure.ts adds CSP, HSTS and six more headers."}
+    - {title: Read, text: "The page types its first line. Tiny JS, no framework."}
+    - {title: Count, text: "A beacon sends one allowed event. No cookie, daily salt."}
+
+stats:
+  title: Small, checked, private
+  tiles:
+    - {value: "327", label: "text keys, each in English and Chinese"}
+    - {value: "90", label: "unit tests passing, plus 13 browser tests"}
+    - {value: "8", label: "security headers on every page"}
+    - {value: "0", label: "cookies set on public pages"}
+  bars_title: "Lines of code by part of the site"
+  bars:
+    - {label: "Page bodies (src/views)", value: 3134, highlight: true}
+    - {label: "Browser scripts (src/scripts)", value: 1407}
+    - {label: "Components (src/components)", value: 1286}
+    - {label: "Tool scripts (scripts/)", value: 1175}
+    - {label: "Styles (src/styles)", value: 1172}
+    - {label: "Server logic (src/lib)", value: 1055}
+    - {label: "Words, EN + ZH (src/i18n)", value: 929}
+    - {label: "Tests (tests/)", value: 555}
+  source: "npm run check (i18n-check, vitest) on a fresh clone; curl -I on the live site, 5 pages (2026-12-05); wc -l on git ls-files."
+
+terminal:
+  title: Fresh clone to a running site (tested 2026-12-05, Node 23, macOS)
+  lines:
+    - "$ git clone https://github.com/GabrielPower1969/onemorething.git && cd onemorething"
+    - "$ npm install"
+    - "added 327 packages in 8s"
+    - "$ npm run db:migrate:local"
+    - "🚣 8 commands executed successfully."
+    - "│ 0001_init.sql │ ✅     │"
+    - "$ npx wrangler types && npm run check"
+    - "i18n-check: ok — 327 keys in en and zh, 5 work entries"
+    - "hygiene: ok"
+    - "Result (100 files): "
+    - "- 0 errors"
+    - " Test Files  8 passed (8)"
+    - "      Tests  90 passed (90)"
+    - "$ npm run dev"
+    - '{"message":"Dev server running at http://localhost:4321 (pid 73500)…'
