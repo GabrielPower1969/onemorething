@@ -13,6 +13,40 @@
   --stage-ink: #f5f5f2;
   --stage-ink-2: #8a8a86;
 
+  /*
+   * FlowGT Recorder (/recorder). Values copied from that product's design/tokens.css ("Faceplate");
+   * change them there first. --rec-record is a graphic colour (dots, keys), never small text:
+   * on --paper it is 3.9:1. Text accents use --rec-record-ink (6.6:1).
+   */
+  --rec-housing: #ece9df;
+  --rec-plate: #d5d7d8;
+  --rec-key: #f1f0ea;
+  --rec-tape: #3a2a24;
+  --rec-glass: #16181a;
+  --rec-glass-ink: #f1f0ea;
+  --rec-glass-ink-2: #a9acae;
+  --rec-record: #e2452d;
+  --rec-record-ink: #a8301c;
+
+  /*
+   * One of One (/one-of-one). One palette per subject; Chinese is the pink one. On --ooo-paper:
+   * --ooo-ink 14.6:1, --ooo-ink-2 6.2:1, --ooo-rose-ink 6.2:1. --ooo-rose and --ooo-gold are graphics only.
+   */
+  --ooo-ground: #fbdde6;
+  --ooo-paper: #fffaf7;
+  --ooo-line: #f8c9d6;
+  --ooo-rose: #ef5b8b;
+  --ooo-rose-ink: #b4235a;
+  --ooo-gold: #e7b54f;
+  --ooo-ink: #3a1f2b;
+  --ooo-ink-2: #7a5565;
+  --ooo-plum: #4a1d34;
+  --ooo-plum-ink: #fff0f4;
+  --ooo-plum-ink-2: #ecc3d0;
+  --ooo-maths: #3d6fe0;
+  --ooo-cs: #2f9e7a;
+  --ooo-art: #f0a020;
+
   /* omt/space */
   --gutter: 24px;
   --s-1: 8px;

@@ -1,0 +1,313 @@
+<!doctype html>
+<!--
+  Source of the One of One (一一学堂) posters. Rendered by scripts/one-of-one-poster.mjs.
+  One file, four layouts, picked with ?f=
+    (none)  1242 × 1656  3:4   the page's poster and the Xiaohongshu cover
+    sq      1080 × 1080  1:1   WeChat Moments
+    cover    900 × 383   2.35:1 WeChat article cover
+    og      1200 × 630         link preview for /one-of-one
+  Every size is in em, so a layout only sets the body font-size and rearranges the blocks.
+  Colours are the --ooo-* tokens in src/styles/tokens.css.
+-->
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @import "../node_modules/@fontsource/noto-serif-sc/400.css";
+      @import "../node_modules/@fontsource/noto-serif-sc/900.css";
+      @font-face {
+        font-family: "Newsreader";
+        font-weight: 200 800;
+        src: url("../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2") format("woff2-variations");
+      }
+      @font-face {
+        font-family: "Newsreader";
+        font-style: italic;
+        font-weight: 200 800;
+        src: url("../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2") format("woff2-variations");
+      }
+      :root {
+        --ground: #fbdde6;
+        --paper: #fffaf7;
+        --line: #f8c9d6;
+        --rose: #ef5b8b;
+        --rose-ink: #b4235a;
+        --gold: #e7b54f;
+        --ink: #3a1f2b;
+        --ink-2: #7a5565;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1242px;
+        height: 1656px;
+        font-size: 12.42px; /* 1em = 1% of the width */
+        background: var(--ground);
+        color: var(--ink);
+        font-family: "Newsreader", "Noto Serif SC", serif;
+        overflow: hidden;
+      }
+      .sheet {
+        position: absolute;
+        inset: 2.6em;
+        border-radius: 4em;
+        background: var(--paper);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 9em 6em 5em;
+        text-align: center;
+      }
+      .ghost {
+        position: absolute;
+        font: 900 46em/0.8 "Noto Serif SC";
+        color: rgba(239, 91, 139, 0.09);
+        white-space: nowrap;
+        left: -0.06em;
+        bottom: 0.1em;
+        display: none;
+      }
+      .tab,
+      .status {
+        position: absolute;
+        top: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.6em;
+        font: 400 2em/1 "Noto Serif SC";
+        letter-spacing: 0.12em;
+      }
+      .tab {
+        left: 0;
+        padding: 0.9em 1.3em 1em 1.2em;
+        background: var(--ground);
+        border-bottom-right-radius: 1.3em;
+      }
+      .status {
+        right: 2.2em;
+        top: 1em;
+        color: var(--ink-2);
+      }
+      .dot {
+        width: 0.62em;
+        height: 0.62em;
+        border-radius: 50%;
+        background: var(--rose);
+      }
+      .cells {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.09em;
+        font: 900 21em/1 "Noto Serif SC";
+      }
+      .cells span {
+        display: grid;
+        place-items: center;
+        width: 1.32em;
+        height: 1.32em;
+        border: 0.022em solid var(--rose);
+        border-radius: 0.12em;
+        background:
+          repeating-linear-gradient(var(--line) 0 8px, transparent 8px 16px) 50% 0 / 2px 100% no-repeat,
+          repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px) 0 50% / 100% 2px no-repeat,
+          var(--paper);
+      }
+      .star {
+        position: absolute;
+        right: -0.2em;
+        top: -0.22em;
+        width: 0.4em;
+        height: 0.4em;
+        background: var(--gold);
+        clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      }
+      .words {
+        position: relative;
+        margin-top: 4.4em;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .en {
+        font-style: italic;
+        font-size: 11em;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        font-variation-settings: "opsz" 72;
+      }
+      .cn {
+        margin-top: 0.5em;
+        font: 900 4.4em/1 "Noto Serif SC";
+        letter-spacing: 0.34em;
+        margin-right: -0.34em;
+        color: var(--rose-ink);
+      }
+      .line {
+        margin-top: 1.1em;
+        font: 400 3.5em/1.45 "Noto Serif SC";
+      }
+      .chips {
+        position: relative;
+        margin-top: 3em;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1em;
+        font: 400 2.5em/1 "Noto Serif SC";
+      }
+      .chips span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        padding: 0.62em 1em;
+        border-radius: 99em;
+        background: var(--ground);
+      }
+      .foot {
+        position: relative;
+        margin-top: auto;
+        width: 100%;
+        padding-top: 1.4em;
+        border-top: 2px solid var(--ink);
+        display: flex;
+        justify-content: space-between;
+        font: 400 2em/1 "Noto Serif SC";
+        letter-spacing: 0.08em;
+      }
+      .foot span:last-child {
+        font-family: system-ui, sans-serif;
+        font-size: 0.86em;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-2);
+      }
+
+      /* 1:1 */
+      .sq body {
+        width: 1080px;
+        height: 1080px;
+        font-size: 10.8px;
+      }
+      .sq .sheet {
+        padding: 8em 5em 4em;
+      }
+      .sq .cells {
+        grid-template-columns: repeat(4, 1fr);
+        font-size: 12.4em;
+        gap: 0.1em;
+      }
+      .sq .words {
+        margin-top: 3.4em;
+      }
+      .sq .en {
+        font-size: 9.4em;
+      }
+      .sq .cn {
+        font-size: 3.8em;
+      }
+      .sq .line {
+        font-size: 3em;
+        margin-top: 0.9em;
+      }
+      .sq .chips {
+        margin-top: 2em;
+        font-size: 2.2em;
+      }
+      .sq .ghost {
+        font-size: 36em;
+      }
+
+      /* wide: article cover and link preview */
+      .cover body {
+        width: 900px;
+        height: 383px;
+        font-size: 9px;
+      }
+      .og body {
+        width: 1200px;
+        height: 630px;
+        font-size: 12px;
+      }
+      .cover .sheet,
+      .og .sheet {
+        inset: 1.6em;
+        border-radius: 3em;
+        padding: 0 5em 0 6em;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        text-align: left;
+      }
+      .cover .cells,
+      .og .cells {
+        font-size: 10.5em;
+        gap: 0.1em;
+      }
+      .cover .cells {
+        font-size: 10em;
+      }
+      .cover .words,
+      .og .words {
+        margin-top: 0;
+        align-items: flex-start;
+      }
+      .cover .en,
+      .og .en {
+        font-size: 8.4em;
+      }
+      .cover .cn,
+      .og .cn {
+        font-size: 3.4em;
+      }
+      .cover .line,
+      .og .line {
+        font-size: 2.6em;
+      }
+      .cover .chips,
+      .cover .foot,
+      .cover .status,
+      .og .chips,
+      .og .foot {
+        display: none;
+      }
+      .cover .tab,
+      .og .tab {
+        font-size: 1.6em;
+      }
+      .og .status {
+        font-size: 1.6em;
+      }
+      .cover .ghost,
+      .og .ghost {
+        font-size: 30em;
+        left: auto;
+        right: 0.9em;
+        bottom: -0.1em;
+        opacity: 0;
+      }
+    </style>
+    <script>
+      const f = new URLSearchParams(location.search).get("f");
+      if (f) document.documentElement.classList.add(f);
+    </script>
+  </head>
+  <body>
+    <div class="sheet">
+      <span class="tab"><i class="dot"></i>中文 · 第一门课</span>
+      <span class="status">基督城 · 筹备中</span>
+      <div class="cells"><span>因</span><span>材</span><span>施</span><span>教</span><i class="star"></i></div>
+      <div class="words">
+        <p class="en">One of One</p>
+        <p class="cn">一一学堂</p>
+        <p class="line">一个孩子，一套教材。<br />一句一句，开口说中文。</p>
+      </div>
+      <div class="chips">
+        <span><i class="dot"></i>数据定制</span><span><i class="dot"></i>教材定制</span><span><i class="dot"></i>动画定制</span><span><i class="dot"></i>课后报告</span>
+      </div>
+      <div class="foot"><span>小班 · 专业老师 · 因材施教</span><span>onemorething.today/one-of-one</span></div>
+    </div>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const PUBLIC = ["/", "/zh/", "/writing", "/zh/writing", "/privacy", "/zh/privacy"];
+const PUBLIC = ["/", "/zh/", "/writing", "/zh/writing", "/privacy", "/zh/privacy", "/recorder", "/zh/recorder", "/one-of-one", "/zh/one-of-one"];
 
 function watchErrors(page: Page) {
   const errors: string[] = [];
@@ -80,8 +80,8 @@ test("head: canonical, reciprocal hreflang and JSON-LD", async ({ page }) => {
 test("i18n leak: no English UI words on Chinese pages", async ({ page }) => {
   // Allowed Latin on ZH pages: names, brands, the brand phrase, email, units.
   const allow =
-    /^(One|one|more|thing|One more thing|Gabriel|Chen|Guangyu|Trimble|Flowgt|flowgt|loyalasabook|CITANZ|The|Muse|IT|AI|Macworld|TidBITS|Jobs|Announces|\$45|Million|Profit|Stevenote|One last thing|last|EN|RSS|GitHub|LinkedIn|YouTube|Cloudflare|GPC|Cookie|IP|gabriel@onemorething\.today|onemorething\.today|onemorething|Sample|a|video|post|English|Bilibili|SMIC|Wikipedia|Global|Privacy|Control|Gabriel Chen|\d+)$/;
-  for (const path of ["/zh/", "/zh/writing", "/zh/privacy"]) {
+    /^(One|one|more|thing|One more thing|Gabriel|Chen|Guangyu|Trimble|Flowgt|flowgt|loyalasabook|CITANZ|The|Muse|IT|AI|Macworld|TidBITS|Jobs|Announces|\$45|Million|Profit|Stevenote|One last thing|last|EN|RSS|GitHub|LinkedIn|YouTube|Cloudflare|GPC|Cookie|IP|gabriel@onemorething\.today|onemorething\.today|onemorething|Sample|a|video|post|English|Bilibili|SMIC|Wikipedia|Global|Privacy|Control|Gabriel Chen|FlowGT|Recorder|of|Mac|macOS|Windows|MP|MB|HEVC|NVIDIA|MIT|Faceplate|Inter|JetBrains|Mono|Chrome|Google|Drive|App|Store|Microsoft|Aidanfield|Christian|School|Middleton|Grange|p|\d+)$/;
+  for (const path of ["/zh/", "/zh/writing", "/zh/privacy", "/zh/recorder", "/zh/one-of-one"]) {
     await page.goto(path);
     const text = await page.evaluate(() => {
       const parts = [document.title, ...[...document.querySelectorAll("[aria-label],[alt],[title]")].filter((e) => !e.closest("[lang='en'],.lang")).flatMap((e) => [e.getAttribute("aria-label") ?? "", e.getAttribute("alt") ?? "", e.getAttribute("title") ?? ""])];
@@ -102,6 +102,30 @@ test("missing translation redirects, unknown post is a real 404", async ({ page,
   expect(r.status()).toBe(404);
   await page.goto("/zh/writing/definitely-not-a-post");
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-Hans");
+});
+
+test("projects menu opens from the header, closes with Escape and leads to the project pages", async ({ page, isMobile }) => {
+  test.skip(isMobile, "desktop only: on mobile the projects are in the menu sheet");
+  await page.goto("/");
+  const menu = page.locator("[data-projects]");
+  await menu.locator("summary").click();
+  await expect(menu.locator(".project")).toHaveCount(4);
+  await page.keyboard.press("Escape");
+  await expect(menu).not.toHaveAttribute("open", "");
+  await menu.locator("summary").click();
+  await menu.locator('a[href="/recorder"]').click();
+  await expect(page).toHaveURL(/\/recorder$/);
+  await expect(page.locator("h1")).toContainText("FlowGT Recorder");
+});
+
+test("recorder: the platform switch shows one set of screenshots at a time", async ({ page }) => {
+  await page.goto("/recorder");
+  await page.locator('[data-platform-pick="mac"]').click();
+  await expect(page.locator('.platform[data-platform="mac"]')).toBeVisible();
+  await expect(page.locator('.platform[data-platform="win"]')).toBeHidden();
+  await page.locator('[data-platform-pick="win"]').click();
+  await expect(page.locator('.platform[data-platform="win"]')).toBeVisible();
+  await expect(page.locator('.platform[data-platform="mac"]')).toBeHidden();
 });
 
 test("mobile menu is a modal dialog that closes with Escape", async ({ page, isMobile }) => {

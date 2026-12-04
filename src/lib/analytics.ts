@@ -1,5 +1,5 @@
 import { isbot } from "isbot";
-import { WORK, HEADER_LINKS, SOCIAL } from "../config/site";
+import { WORK, PROJECTS, SOCIAL } from "../config/site";
 
 /**
  * First-party analytics (docs/PLAN.md §7, metric definitions in docs/METRICS.md).
@@ -9,12 +9,40 @@ import { WORK, HEADER_LINKS, SOCIAL } from "../config/site";
 export const EVENT_TYPES = ["pageview", "section", "engage", "out", "email", "lang", "play", "read"] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
 
-export const SECTIONS = ["overture", "hello", "work", "writing", "stage", "contact", "header", "menu", "footer", "post"] as const;
+export const SECTIONS = [
+  "overture",
+  "hello",
+  "work",
+  "writing",
+  "stage",
+  "contact",
+  "header",
+  "menu",
+  "footer",
+  "post",
+  // /recorder
+  "rec-hero",
+  "rec-screens",
+  "rec-design",
+  "rec-how",
+  "rec-numbers",
+  "rec-poster",
+  "rec-get",
+  // /one-of-one
+  "ooo-hero",
+  "ooo-loop",
+  "ooo-kept",
+  "ooo-teacher",
+  "ooo-open",
+  "ooo-join",
+] as const;
 
 export const OUT_TARGETS = new Set<string>([
   ...WORK.map((w) => w.id),
-  ...HEADER_LINKS.map((l) => l.id),
+  ...PROJECTS.filter((p) => p.url).map((p) => p.id),
   ...SOCIAL.map((s) => s.id),
+  "recorder-repo",
+  "recorder-poster",
   "youtube-watch",
   "audio",
   "source",

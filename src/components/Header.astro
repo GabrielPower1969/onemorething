@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
-import { HEADER_LINKS, SOCIAL } from "../config/site";
-import { LOCALES, localePath, otherLocale, useT } from "../i18n";
+import { PROJECTS, SOCIAL } from "../config/site";
+import { LOCALES, localePath, otherLocale, useT, type MessageKey } from "../i18n";
 import { toggleHref, type PageLanguages } from "../i18n/alternates";
 
 interface Props {
@@ -15,6 +15,16 @@ const home = localePath(page.locale, "/");
 const writing = localePath(page.locale, "/writing");
 const langHref = toggleHref(page);
 const socials = SOCIAL.filter((s) => s.url && s.header);
+/** One row per project: a page here (same tab) or a site of its own (new tab, counted as an outbound click). */
+const projects = PROJECTS.map((p) => ({
+  id: p.id,
+  fresh: p.fresh ?? false,
+  external: !p.path,
+  href: p.path ? localePath(page.locale, p.path) : p.url!,
+  current: !!p.path && page.path === p.path,
+  name: t(`projects.${p.id}.name` as MessageKey),
+  tag: t(`projects.${p.id}.tag` as MessageKey),
+}));
 ---
 
 <header class="site-header" data-section="header">
@@ -24,15 +34,37 @@ const socials = SOCIAL.filter((s) => s.url && s.header);
 
   <nav class="nav-desktop" aria-label={t("nav.primary")}>
     {showWriting && <a class="u" href={writing}>{t("nav.writing")}</a>}
-    {
-      HEADER_LINKS.map((l) => (
-        <a class="ext" href={l.url} target="_blank" rel="noopener" data-track-out={l.id}>
-          <span class="u">{l.label}</span>
-          <Icon name="arrow-up-right" size={14} />
-          <span class="visually-hidden">{t("nav.external")}</span>
-        </a>
-      ))
-    }
+    <details class="projects" data-projects>
+      <summary>
+        <span class="u">{t("nav.projects")}</span>
+        <Icon name="chevron-down" size={14} class="chev" />
+      </summary>
+      <ul class="projects-panel" role="list">
+        {
+          projects.map((p) => (
+            <li>
+              <a
+                class="project"
+                href={p.href}
+                target={p.external ? "_blank" : undefined}
+                rel={p.external ? "noopener" : undefined}
+                aria-current={p.current ? "page" : undefined}
+                data-track-out={p.external ? p.id : undefined}
+              >
+                <span class="project-name">
+                  {p.name}
+                  {p.fresh && <span class="project-new">{t("nav.projectNew")}</span>}
+                </span>
+                <span class="project-tag">{p.tag}</span>
+                <Icon name={p.external ? "arrow-up-right" : "arrow-right"} size={18} class="project-arrow" />
+                {p.external && <span class="visually-hidden">{t("nav.external")}</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+    <span class="divider" aria-hidden="true"></span>
     {
       socials.map((s) => (
         <a class="icon-link" href={s.url} target="_blank" rel="noopener me" data-track-out={s.id}>
@@ -72,25 +104,32 @@ const socials = SOCIAL.filter((s) => s.url && s.header);
   <nav class="sheet-links" aria-label={t("nav.primary")}>
     <a href={home}>{t("nav.home")}</a>
     {showWriting && <a href={writing}>{t("nav.writing")}</a>}
+    <p class="sheet-label meta">{t("nav.projects")}</p>
     {
-      HEADER_LINKS.map((l) => (
-        <a href={l.url} target="_blank" rel="noopener" data-track-out={l.id}>
-          {l.label}
-          <Icon name="arrow-up-right" size={20} />
-          <span class="visually-hidden">{t("nav.external")}</span>
-        </a>
-      ))
-    }
-    {
-      socials.map((s) => (
-        <a href={s.url} target="_blank" rel="noopener me" data-track-out={s.id}>
-          {t(`social.${s.id}`)}
-          <Icon name="arrow-up-right" size={20} />
-          <span class="visually-hidden">{t("nav.external")}</span>
+      projects.map((p) => (
+        <a
+          href={p.href}
+          target={p.external ? "_blank" : undefined}
+          rel={p.external ? "noopener" : undefined}
+          aria-current={p.current ? "page" : undefined}
+          data-track-out={p.external ? p.id : undefined}
+        >
+          {p.name}
+          {p.external && <Icon name="arrow-up-right" size={20} />}
+          {p.external && <span class="visually-hidden">{t("nav.external")}</span>}
         </a>
       ))
     }
   </nav>
+  <p class="sheet-social">
+    {
+      socials.map((s) => (
+        <a class="icon-link" href={s.url} target="_blank" rel="noopener me" data-track-out={s.id}>
+          <Icon name={s.id} size={24} label={t(`social.${s.id}`)} />
+        </a>
+      ))
+    }
+  </p>
   <p class="sheet-lang">
     <a href={langHref} hreflang={LOCALES[other].hreflang} data-track-lang={other} lang={LOCALES[other].html}>
       {other === "zh" ? "中文" : "English"}
@@ -156,8 +195,110 @@ const socials = SOCIAL.filter((s) => s.url && s.header);
     display: inline-flex;
     align-items: center;
   }
-  .ext {
-    gap: 2px;
+  /* Projects menu: a <details>, so it opens without script; site.ts closes it on Escape and outside clicks. */
+  .projects {
+    position: relative;
+  }
+  .projects summary {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .projects summary::-webkit-details-marker {
+    display: none;
+  }
+  .projects :global(.chev) {
+    transition: transform 240ms var(--ease);
+  }
+  .projects[open] :global(.chev) {
+    transform: rotate(180deg);
+  }
+  .projects[open] summary .u {
+    background-size: 100% 1px;
+  }
+  .projects-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: -24px;
+    width: min(400px, calc(100vw - 2 * var(--gutter)));
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--hair);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--ink) 38%, transparent);
+    animation: panel-in 260ms var(--ease);
+  }
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  .project {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "name arrow" "tag arrow";
+    align-items: center;
+    gap: 2px var(--s-2);
+    padding: 14px 16px;
+    border-radius: 14px;
+    transition: background-color 200ms var(--ease);
+  }
+  .project:hover,
+  .project:focus-visible,
+  .project[aria-current="page"] {
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+  }
+  .project-name {
+    grid-area: name;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .project-new {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .project-new::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rec-record);
+  }
+  .project-tag {
+    grid-area: tag;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .project :global(.project-arrow) {
+    grid-area: arrow;
+    color: var(--ink-2);
+    transition: transform 240ms var(--ease);
+  }
+  .project:hover :global(.project-arrow) {
+    transform: translateX(2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .projects-panel {
+      animation: none;
+    }
   }
   .icon-link {
     min-width: 44px;
@@ -259,6 +400,15 @@ const socials = SOCIAL.filter((s) => s.url && s.header);
     align-items: center;
     gap: 6px;
     min-height: 48px;
+  }
+  .sheet-label {
+    margin-top: var(--s-3);
+  }
+  .sheet-social {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    padding-bottom: var(--s-2);
   }
   .sheet-lang {
     text-align: center;

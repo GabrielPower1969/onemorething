@@ -8,7 +8,7 @@
 // Node >= 22.6 strips TypeScript types natively, so the .ts sources are imported directly.
 import { en } from "../src/i18n/en.ts";
 import { zh } from "../src/i18n/zh.ts";
-import { WORK } from "../src/config/site.ts";
+import { WORK, PROJECTS } from "../src/config/site.ts";
 
 const errors = [];
 const flat = (obj, prefix = "") =>
@@ -38,10 +38,14 @@ for (const { id } of WORK)
   for (const field of ["name", "role", "line"])
     if (!E.has(`work.${id}.${field}`)) errors.push(`site.ts WORK id "${id}" has no en work.${id}.${field}`);
 
+for (const { id } of PROJECTS)
+  for (const field of ["name", "tag"])
+    if (!E.has(`projects.${id}.${field}`)) errors.push(`site.ts PROJECTS id "${id}" has no en projects.${id}.${field}`);
+
 const CJK = "\\p{Script=Han}";
 // meta.* and rss.* end up in <title>, <meta> and feeds, where CSS autospace never applies,
 // so those keys must type the space; everything else must not.
-const plainText = (k) => /^(meta|rss)\./.test(k);
+const plainText = (k) => /^(meta|rss)\.|\.description$/.test(k);
 const spaced = new RegExp(`${CJK} [A-Za-z0-9]|[A-Za-z0-9] ${CJK}`, "u");
 const unspaced = new RegExp(`${CJK}[A-Za-z0-9]|[A-Za-z0-9]${CJK}`, "u");
 for (const [k, v] of Z) {

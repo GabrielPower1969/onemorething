@@ -23,11 +23,25 @@ export const SOCIAL: { id: SocialId; url: string; header: boolean }[] = [
   { id: "bilibili", url: "https://space.bilibili.com/109002669", header: true },
 ];
 
-/** Text links in the header, in order. */
-export const HEADER_LINKS = [
-  { id: "flowgt", label: "flowgt", url: "https://flowgt.co.nz" },
-  { id: "loyal", label: "loyalasabook", url: "https://loyalasabook.com" },
-] as const;
+export type ProjectId = "recorder" | "oneofone" | "flowgt" | "loyal";
+
+/**
+ * The "Projects" menu in the header, in order. A project has either a page on this site (`path`,
+ * locale-less) or a site of its own (`url`). Every id needs `projects.<id>.{name,tag}` in both
+ * locale files (checked by scripts/i18n-check.mjs).
+ */
+export const PROJECTS: { id: ProjectId; path?: string; url?: string; fresh?: boolean }[] = [
+  { id: "recorder", path: "/recorder", fresh: true },
+  { id: "oneofone", path: "/one-of-one", fresh: true },
+  { id: "flowgt", url: "https://flowgt.co.nz" },
+  { id: "loyal", url: "https://loyalasabook.com" },
+];
+
+/** FlowGT Recorder product page (src/views/Recorder.astro). */
+export const RECORDER = {
+  repo: "https://github.com/GabrielPower1969/flowgt-recorder",
+  poster: "/recorder/poster.png",
+} as const;
 
 export type WorkId = "flowgt" | "loyal" | "trimble" | "citanz" | "muse";
 

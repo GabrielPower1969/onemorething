@@ -1,0 +1,222 @@
+<!doctype html>
+<!--
+  Source of the FlowGT Recorder poster and the /recorder share image.
+  Rendered to public/recorder/{poster.png,poster.webp,og.png} by scripts/recorder-poster.mjs.
+  Colours are the recorder's own tokens (src/styles/tokens.css, --rec-*). ?og=1 lays it out 1200 × 630.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Newsreader";
+        font-weight: 200 800;
+        src: url("../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2") format("woff2-variations");
+      }
+      @font-face {
+        font-family: "Newsreader";
+        font-style: italic;
+        font-weight: 200 800;
+        src: url("../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2") format("woff2-variations");
+      }
+      :root {
+        --housing: #ece9df;
+        --plate: #d5d7d8;
+        --key: #f1f0ea;
+        --tape: #3a2a24;
+        --glass: #16181a;
+        --record: #e2452d;
+        --ink: #111111;
+        --ink-2: #5a5c5e;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1600px;
+        height: 2000px;
+        background: var(--housing);
+        color: var(--ink);
+        font-family: "Newsreader", Georgia, serif;
+        font-variation-settings: "opsz" 72;
+        overflow: hidden;
+      }
+      .poster {
+        position: absolute;
+        inset: 0;
+        padding: 72px;
+        display: flex;
+        flex-direction: column;
+      }
+      .meta {
+        font-family: system-ui, "Segoe UI", sans-serif;
+        font-size: 24px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .top,
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .top span:first-child::before,
+      .dot {
+        content: "";
+        display: inline-block;
+        width: 0.7em;
+        height: 0.7em;
+        margin-right: 0.6em;
+        border-radius: 50%;
+        background: var(--record);
+      }
+      .plate {
+        position: relative;
+        margin-top: 56px;
+        height: 880px;
+        background: var(--plate);
+        border-radius: 10px;
+        box-shadow:
+          inset 0 2px 0 #e6e8e9,
+          inset 0 -3px 0 #aeb1b3,
+          0 30px 50px -30px rgba(58, 42, 36, 0.55);
+      }
+      .plate svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .lines {
+        margin-top: 76px;
+        font-size: 232px;
+        line-height: 0.93;
+        letter-spacing: -0.045em;
+      }
+      .lines em {
+        color: #a8301c;
+      }
+      .lines .dot {
+        width: 0.17em;
+        height: 0.17em;
+        margin: 0 0 0 0.03em;
+      }
+      .foot {
+        margin-top: auto;
+        padding-top: 28px;
+        border-top: 2px solid var(--ink);
+        color: var(--ink);
+      }
+      .foot span:last-child {
+        color: var(--ink-2);
+      }
+
+      /* 1200 × 630 share image: plate on the right, three lines on the left. */
+      .og body,
+      html.og body {
+        width: 1200px;
+        height: 630px;
+      }
+      html.og .poster {
+        padding: 44px 48px;
+      }
+      html.og .meta {
+        font-size: 15px;
+      }
+      html.og .plate {
+        position: absolute;
+        right: 48px;
+        top: 96px;
+        width: 560px;
+        height: 420px;
+        margin: 0;
+      }
+      html.og .lines {
+        margin-top: 78px;
+        font-size: 104px;
+        max-width: 560px;
+      }
+      html.og .foot {
+        padding-top: 16px;
+      }
+    </style>
+    <script>
+      if (new URLSearchParams(location.search).has("og")) document.documentElement.classList.add("og");
+    </script>
+  </head>
+  <body>
+    <div class="poster">
+      <div class="top meta"><span>FlowGT Recorder</span><span>Screen · Camera · Voice</span></div>
+
+      <div class="plate">
+        <svg viewBox="0 0 1456 880" aria-hidden="true">
+          <defs>
+            <g id="screw">
+              <circle r="11" fill="none" stroke="#8b8e90" stroke-width="2" />
+              <path d="M-6 -6L6 6M-6 6L6 -6" stroke="#8b8e90" stroke-width="2" />
+            </g>
+            <!-- one flange window; three of them make a reel -->
+            <path
+              id="window"
+              d="M -64 -128 Q -78 -150 -62 -170 A 262 262 0 0 1 62 -170 Q 78 -150 64 -128 L 40 -104 Q 0 -124 -40 -104 Z"
+              transform="scale(1.32)"
+            />
+          </defs>
+          <use href="#screw" x="40" y="40" />
+          <use href="#screw" x="1416" y="40" />
+          <use href="#screw" x="40" y="840" />
+          <use href="#screw" x="1416" y="840" />
+
+          <!-- the tape path: left reel → guide → head → guide → right reel -->
+          <path d="M 240 712 L 596 792 L 860 792 L 1154 548" fill="none" stroke="#3a2a24" stroke-width="5" stroke-linejoin="round" />
+          <circle cx="596" cy="792" r="13" fill="#e6e8e9" stroke="#8b8e90" stroke-width="2" />
+          <circle cx="860" cy="792" r="13" fill="#e6e8e9" stroke="#8b8e90" stroke-width="2" />
+
+          <!-- left reel: full -->
+          <g transform="translate(372 404)">
+            <circle r="320" fill="#3a2a24" />
+            <circle r="320" fill="none" stroke="#2b1f1a" stroke-width="2" />
+            <circle r="250" fill="none" stroke="#2b1f1a" stroke-width="1.5" />
+            <circle r="190" fill="none" stroke="#2b1f1a" stroke-width="1.5" />
+            <circle r="352" fill="rgba(255,255,255,0.34)" stroke="rgba(255,255,255,0.95)" stroke-width="4" />
+            <g fill="#3a2a24" opacity="0.92">
+              <use href="#window" />
+              <use href="#window" transform="rotate(120)" />
+              <use href="#window" transform="rotate(240)" />
+            </g>
+            <circle r="118" fill="#f4f3ee" stroke="#c9c8c1" stroke-width="2" />
+            <circle r="20" fill="#d5d7d8" stroke="#8b8e90" stroke-width="2" />
+            <circle r="6" fill="#8b8e90" />
+          </g>
+
+          <!-- right reel: just started -->
+          <g transform="translate(1084 404)">
+            <circle r="352" fill="rgba(255,255,255,0.34)" stroke="rgba(255,255,255,0.95)" stroke-width="4" />
+            <g fill="#d5d7d8" stroke="rgba(255,255,255,0.95)" stroke-width="3">
+              <use href="#window" transform="rotate(38)" />
+              <use href="#window" transform="rotate(158)" />
+              <use href="#window" transform="rotate(278)" />
+            </g>
+            <circle r="140" fill="#3a2a24" />
+            <circle r="118" fill="#f4f3ee" stroke="#c9c8c1" stroke-width="2" />
+            <circle r="20" fill="#d5d7d8" stroke="#8b8e90" stroke-width="2" />
+            <circle r="6" fill="#8b8e90" />
+          </g>
+
+          <!-- the red key -->
+          <g transform="translate(728 792)">
+            <rect x="-58" y="-58" width="116" height="116" rx="8" fill="#6e7173" />
+            <rect x="-50" y="-52" width="100" height="100" rx="5" fill="#f1f0ea" stroke="#bdbcb5" stroke-width="2" />
+            <circle r="24" fill="#e2452d" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="lines">One hour.<br />About <em>400 MB</em>.<br />Yours<span class="dot"></span></p>
+
+      <div class="foot meta"><span>macOS · Windows · open source</span><span>onemorething.today/recorder</span></div>
+    </div>
+  </body>
+</html>

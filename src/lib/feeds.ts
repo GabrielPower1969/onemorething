@@ -41,6 +41,8 @@ export async function sitemap(): Promise<Response> {
   const entries: Entry[] = [
     { path: "/", available: ["en", "zh"] },
     { path: "/writing", available: ["en", "zh"] },
+    { path: "/recorder", available: ["en", "zh"] },
+    { path: "/one-of-one", available: ["en", "zh"] },
     { path: "/privacy", available: ["en", "zh"] },
   ];
   try {

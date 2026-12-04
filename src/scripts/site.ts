@@ -54,6 +54,39 @@ function initMenu() {
   sheet.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => sheet.close()));
 }
 
+/** The Projects menu is a <details>; close it on Escape, on a click elsewhere and when focus leaves it. */
+function initProjects() {
+  const menu = document.querySelector<HTMLDetailsElement>("[data-projects]");
+  if (!menu) return;
+  const summary = menu.querySelector("summary");
+  document.addEventListener("click", (e) => {
+    if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+  });
+  menu.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.open) {
+      menu.open = false;
+      summary?.focus();
+    }
+  });
+  menu.addEventListener("focusout", (e) => {
+    const to = e.relatedTarget as Node | null;
+    if (to && !menu.contains(to)) menu.open = false;
+  });
+}
+
+/** /recorder: one platform's screenshots at a time; without script both galleries show. */
+function initPlatforms() {
+  const root = document.querySelector<HTMLElement>("[data-platforms]");
+  if (!root) return;
+  const buttons = root.querySelectorAll<HTMLButtonElement>("[data-platform-pick]");
+  const show = (p: string) => {
+    root.dataset.platforms = p;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.platformPick === p)));
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.platformPick!)));
+  show(/Windows/i.test(navigator.userAgent) ? "win" : "mac");
+}
+
 function initCopy() {
   const status = document.querySelector<HTMLElement>("[data-copy-status]");
   document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
@@ -107,6 +140,8 @@ initBreath();
 initReveal();
 initStageHeader();
 initMenu();
+initProjects();
+initPlatforms();
 initCopy();
 initVideo();
 initPrivacyToggle();

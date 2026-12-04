@@ -1,0 +1,801 @@
+---
+/**
+ * /recorder — the product page for FlowGT Recorder.
+ * Layout: paper sheets on the recorder's cream housing, a corner tab, one red dot, large faint words
+ * behind the hero and a floating dock at the bottom. All copy is in src/i18n; pictures are in
+ * public/recorder: screenshots made from the app itself, the poster by scripts/recorder-poster.mjs.
+ */
+import "../styles/project.css";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { RECORDER } from "../config/site";
+import { rich, useT, type Locale, type MessageKey } from "../i18n";
+import { BOTH } from "../i18n/alternates";
+import { publishedCountSafe } from "../lib/page-data";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const count = await publishedCountSafe();
+const k = (key: string) => t(`recorder.${key}` as MessageKey);
+const zh = lang === "zh";
+
+/** Screenshots are 1800 × 1159. The last frame of each platform is the interface in the other language. */
+const SHOTS = {
+  mac: [
+    { file: "mac-home", cap: "macHome" },
+    { file: "mac-picker", cap: "macPicker" },
+    { file: "mac-recording", cap: "macRecording" },
+    { file: "mac-saved", cap: "macSaved" },
+    { file: "mac-dark", cap: "macDark" },
+    ...(zh ? [{ file: "mac-zh", cap: "macZh" }] : []),
+  ],
+  win: [
+    { file: zh ? "win-zh" : "win-home", cap: "winHome" },
+    { file: "win-settings", cap: "winSettings" },
+    ...(zh ? [] : [{ file: "win-zh", cap: "winZh" }]),
+  ],
+} as const;
+const PLATFORMS = [
+  { id: "mac", label: k("platformMac"), note: k("macNote") },
+  { id: "win", label: k("platformWin"), note: k("winNote") },
+] as const;
+
+const PRINCIPLES = ["d1", "d2", "d3", "d4"];
+const SWATCHES = [
+  { id: "housing", name: k("swHousing"), hex: "#ECE9DF" },
+  { id: "plate", name: k("swPlate"), hex: "#D5D7D8" },
+  { id: "key", name: k("swKey"), hex: "#F1F0EA" },
+  { id: "tape", name: k("swTape"), hex: "#3A2A24" },
+  { id: "glass", name: k("swGlass"), hex: "#16181A" },
+  { id: "record", name: k("swRecord"), hex: "#E2452D" },
+];
+const STEPS = [
+  { n: 1, key: "s1", file: "mac-home" },
+  { n: 2, key: "s2", file: "mac-recording" },
+  { n: 3, key: "s3", file: "mac-saved" },
+];
+const SHORTCUTS = [
+  { label: k("scStart"), mac: ["⌘", "⇧", "R"], win: ["Alt", "Shift", "R"] },
+  { label: k("scPause"), mac: ["⌘", "⇧", "P"], win: ["Alt", "Shift", "P"] },
+  { label: k("scScroll"), mac: ["⌥", "⇧", "S"], win: ["Alt", "Shift", "S"] },
+];
+const NUMBERS = ["n1", "n2", "n3", "n4"];
+const DOCK = [
+  { href: "#screens", label: k("navScreens") },
+  { href: "#design", label: k("navDesign") },
+  { href: "#get", label: k("navGet"), main: true },
+  { href: "#how", label: k("navHow") },
+  { href: "#numbers", label: k("navNumbers") },
+];
+---
+
+<Base
+  page={{ locale: lang, path: "/recorder", available: BOTH }}
+  title={k("title")}
+  description={k("description")}
+  ogImage="/recorder/og.png"
+  showWriting={count > 0}
+>
+  <div class="pp rec">
+    <section class="sheet hero" data-section="rec-hero" data-ghost-a={k("ghostTop")} data-ghost-b={k("ghostBottom")}>
+      <p class="tab meta"><span class="dot" aria-hidden="true"></span>{k("tab")}</p>
+      <p class="status meta">{k("status")}<span class="dot" aria-hidden="true"></span></p>
+      <p class="say say-l" set:html={rich(k("heroLeft"))} />
+      <div class="object">
+        <img class="object-icon" src="/recorder/icon-640.webp" width="640" height="640" alt="" fetchpriority="high" />
+        <h1 class="object-name">{k("title")}</h1>
+      </div>
+      <p class="say say-r" set:html={rich(k("heroRight"))} />
+    </section>
+
+    <section class="sheet band" data-reveal>
+      <p class="band-line">
+        <span class="caps">{k("bandA")}</span>
+        <img class="chip" src="/recorder/mac-home.webp" width="1800" height="1159" alt="" loading="lazy" decoding="async" />
+        <span class="caps plus" aria-hidden="true">+</span>
+        <span class="caps">{k("bandB")}</span>
+        <img class="chip chip-dark" src="/recorder/mac-dark.webp" width="1800" height="1159" alt="" loading="lazy" decoding="async" />
+        <span class="caps plus" aria-hidden="true">+</span>
+        <span class="caps">{k("bandC")}</span>
+        <em>{k("bandInto")}</em>
+        <span class="caps">{k("bandEnd")}</span><span class="dot dot-end" aria-hidden="true"></span>
+      </p>
+      <p class="band-intro">{k("intro")}</p>
+    </section>
+
+    <section id="screens" class="sheet screens" data-section="rec-screens" data-platforms="" aria-labelledby="screens-h" data-reveal>
+      <header class="sheet-head">
+        <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("screensHeading")}</p>
+        <h2 id="screens-h" class="title" set:html={rich(k("screensTitle"))} />
+        <div class="seg" role="group" aria-label={k("platformLabel")}>
+          {
+            PLATFORMS.map((p) => (
+              <button type="button" data-platform-pick={p.id} aria-pressed="false">
+                {p.label}
+              </button>
+            ))
+          }
+        </div>
+      </header>
+      {
+        PLATFORMS.map((p) => (
+          <div class="platform" data-platform={p.id}>
+            <h3 class="platform-name meta">{p.label}</h3>
+            <div class="strip" role="group" tabindex="0" aria-label={t("recorder.gallery", { platform: p.label })}>
+              {SHOTS[p.id].map((s) => (
+                <figure class:list={["frame", `frame-${p.id}`]}>
+                  <div class="window">
+                    <div class="bar" aria-hidden="true">
+                      <span class="lights">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span class="bar-title">{k("windowTitle")}</span>
+                      <span class="caption-buttons">
+                        <i class="min" />
+                        <i class="max" />
+                        <i class="close" />
+                      </span>
+                    </div>
+                    <img src={`/recorder/${s.file}.webp`} width="1800" height="1159" alt={`${p.label} — ${k(s.cap)}`} loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption>{k(s.cap)}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p class="platform-note">{p.note}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section id="design" class="sheet design" data-section="rec-design" aria-labelledby="design-h" data-reveal>
+      <header class="sheet-head">
+        <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("designHeading")}</p>
+        <h2 id="design-h" class="title" set:html={rich(k("designTitle"))} />
+      </header>
+      <div class="design-grid">
+        <p class="design-body">{k("designBody")}</p>
+        <ol class="points" role="list">
+          {
+            PRINCIPLES.map((p, i) => (
+              <li>
+                <span class="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3>{k(`${p}Title`)}</h3>
+                <p>{k(`${p}Body`)}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <h3 class="label meta palette-label">{k("paletteHeading")}</h3>
+      <ul class="palette" role="list">
+        {
+          SWATCHES.map((s) => (
+            <li class:list={["swatch", `sw-${s.id}`]}>
+              <span class="swatch-name">{s.name}</span>
+              <code lang="en">{s.hex}</code>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="type-note">{k("typeNote")}</p>
+    </section>
+
+    <section id="how" class="sheet how" data-section="rec-how" aria-labelledby="how-h" data-reveal>
+      <header class="sheet-head">
+        <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("howHeading")}</p>
+        <h2 id="how-h" class="title">{k("howTitle")}</h2>
+      </header>
+      <ol class="steps" role="list">
+        {
+          STEPS.map((s) => (
+            <li class="step" data-n={s.n}>
+              <div class={`step-shot shot-${s.n}`}>
+                <img
+                  src={`/recorder/${s.file}.webp`}
+                  width="1800"
+                  height="1159"
+                  alt={t("recorder.stepAlt", { n: s.n, title: k(`${s.key}Title`) })}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>{k(`${s.key}Title`)}</h3>
+              <p>{k(`${s.key}Body`)}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="shortcuts">
+        <table>
+          <caption class="label meta">{k("shortcutsHeading")}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{k("scAction")}</th>
+              <th scope="col">{k("platformMac")}</th>
+              <th scope="col">{k("platformWin")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              SHORTCUTS.map((s) => (
+                <tr>
+                  <th scope="row">{s.label}</th>
+                  <td>
+                    <span class="keys" lang="en">
+                      {s.mac.map((key) => (
+                        <kbd>{key}</kbd>
+                      ))}
+                    </span>
+                  </td>
+                  <td>
+                    <span class="keys" lang="en">
+                      {s.win.map((key) => (
+                        <kbd>{key}</kbd>
+                      ))}
+                    </span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="shortcut-note">{k("shortcutNote")}</p>
+      </div>
+    </section>
+
+    <section id="numbers" class="sheet dark numbers on-stage" data-section="rec-numbers" aria-labelledby="numbers-h" data-reveal>
+      <h2 id="numbers-h" class="label meta"><span class="dot" aria-hidden="true"></span>{k("numbersHeading")}</h2>
+      <dl class="figures">
+        {
+          NUMBERS.map((n) => (
+            <div class="figure">
+              <dt>{k(n)}</dt>
+              <dd>{k(`${n}Body`)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="limits">{k("limits")}</p>
+    </section>
+
+    <section class="sheet poster" data-section="rec-poster" aria-labelledby="poster-h" data-reveal>
+      <div class="poster-art">
+        <img src="/recorder/poster.webp" width="1200" height="1500" alt={k("posterAlt")} loading="lazy" decoding="async" />
+      </div>
+      <div class="poster-text">
+        <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("posterHeading")}</p>
+        <h2 id="poster-h" class="title">{k("posterTitle")}</h2>
+        <p>{k("posterBody")}</p>
+        <a class="button ghost" href={RECORDER.poster} download="flowgt-recorder-poster.png" data-track-out="recorder-poster">
+          <Icon name="download" size={18} />
+          {k("posterDownload")}
+        </a>
+      </div>
+    </section>
+
+    <section id="get" class="sheet closing get" data-section="rec-get" aria-labelledby="get-h" data-reveal>
+      <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("getHeading")}</p>
+      <h2 id="get-h" class="title title-xl" set:html={rich(k("getTitle"))} />
+      <p class="lead quiet">{k("getBody")}</p>
+      <a class="button" href={RECORDER.repo} target="_blank" rel="noopener" data-track-out="recorder-repo">
+        <Icon name="github" size={20} />
+        {k("getRepo")}
+        <Icon name="arrow-up-right" size={18} />
+        <span class="visually-hidden">{t("nav.external")}</span>
+      </a>
+      <p class="small get-also">{k("getAlso")}</p>
+    </section>
+  </div>
+
+  <nav class="pp-dock rec-dock" aria-label={k("dock")}>
+    {
+      DOCK.map((d) => (
+        <a href={d.href} class:list={[d.main && "dock-main"]}>
+          {d.main && <span class="dot" aria-hidden="true" />}
+          {d.label}
+        </a>
+      ))
+    }
+  </nav>
+</Base>
+
+<style>
+  .rec-dock {
+    --dock-dot: var(--rec-record);
+  }
+  .rec {
+    --pp-ground: var(--rec-housing);
+    --pp-accent: var(--rec-record);
+    --pp-accent-ink: var(--rec-record-ink);
+    --pp-shadow: var(--rec-tape);
+    --pp-dark: var(--rec-glass);
+    --pp-dark-ink: var(--rec-glass-ink);
+    --pp-dark-ink-2: var(--rec-glass-ink-2);
+  }
+  .object-icon {
+    width: clamp(200px, 26vw, 400px);
+    height: auto;
+    filter: drop-shadow(0 34px 34px color-mix(in srgb, var(--rec-tape) 30%, transparent));
+    animation: float 7s ease-in-out infinite;
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* ---------- band: capitals, picture chips and one italic phrase ---------- */
+  .band {
+    padding-block: clamp(56px, 7vw, 104px);
+  }
+  .band-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.12em 0.3em;
+    font-size: clamp(34px, 6.4vw, 104px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .caps {
+    font-family: var(--font-ui);
+    font-weight: 300;
+    text-transform: uppercase;
+  }
+  :lang(zh-Hans) .caps {
+    font-family: var(--font-zh);
+    font-weight: 400;
+  }
+  .plus {
+    color: var(--ink-2);
+  }
+  .band-line em {
+    font-variation-settings: "opsz" 72;
+    padding-right: 0.06em;
+  }
+  .chip {
+    width: 1.5em;
+    height: 0.78em;
+    object-fit: cover;
+    object-position: 28% 30%;
+    border-radius: 0.2em;
+  }
+  .chip-dark {
+    object-position: 72% 30%;
+  }
+  .band-line .dot.dot-end {
+    width: 0.2em;
+    height: 0.2em;
+    align-self: flex-end;
+    margin: 0 0 0.24em -0.22em;
+  }
+  .band-intro {
+    margin-top: var(--s-4);
+    max-width: 34em;
+    font-size: var(--t-lead);
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  /* ---------- screens ---------- */
+  .seg {
+    align-self: flex-start;
+    display: none;
+    padding: 4px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: 15px;
+  }
+  :global(.js) .seg {
+    display: inline-flex;
+  }
+  .seg button {
+    min-height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    color: var(--ink-2);
+    transition:
+      background-color 200ms var(--ease),
+      color 200ms var(--ease);
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .platform + .platform {
+    margin-top: var(--s-5);
+  }
+  .platform-name {
+    margin-bottom: var(--s-2);
+  }
+  /* With script, one platform at a time and the pill says which. */
+  .screens[data-platforms="mac"] .platform[data-platform="win"],
+  .screens[data-platforms="win"] .platform[data-platform="mac"],
+  .screens:not([data-platforms=""]) .platform-name {
+    display: none;
+  }
+  .screens:not([data-platforms=""]) .platform {
+    margin-top: 0;
+  }
+  .strip {
+    display: flex;
+    gap: clamp(16px, 2.4vw, 32px);
+    margin-inline: calc(-1 * var(--pad));
+    padding: 8px var(--pad) 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--hair) transparent;
+  }
+  .frame {
+    flex: none;
+    width: min(1040px, 84vw);
+    scroll-snap-align: start;
+  }
+  .window {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--rec-housing);
+    border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    box-shadow: 0 22px 36px -22px color-mix(in srgb, var(--rec-tape) 55%, transparent);
+  }
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 34px;
+    padding-inline: 14px;
+    background: var(--rec-key);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .lights,
+  .caption-buttons {
+    display: flex;
+    align-items: center;
+  }
+  .lights {
+    gap: 7px;
+  }
+  .lights i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+  .caption-buttons {
+    gap: 20px;
+    color: var(--ink);
+  }
+  .caption-buttons i {
+    width: 10px;
+    height: 10px;
+  }
+  .caption-buttons .min {
+    border-bottom: 1px solid currentColor;
+  }
+  .caption-buttons .max {
+    border: 1px solid currentColor;
+  }
+  .caption-buttons .close {
+    background:
+      linear-gradient(45deg, transparent 46%, currentColor 46% 54%, transparent 54%),
+      linear-gradient(-45deg, transparent 46%, currentColor 46% 54%, transparent 54%);
+  }
+  /* macOS: lights on the left, title centred. Windows: title on the left, caption buttons on the right. */
+  .frame-mac .caption-buttons,
+  .frame-win .lights {
+    display: none;
+  }
+  .frame-mac .bar-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .frame-win .window {
+    border-radius: 8px;
+  }
+  .frame figcaption,
+  .platform-note {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .frame figcaption {
+    margin-top: 14px;
+    max-width: 36em;
+  }
+  .platform-note {
+    padding-top: var(--s-2);
+    border-top: 1px solid var(--hair);
+  }
+
+  /* ---------- design ---------- */
+  .design-grid {
+    display: grid;
+    gap: var(--s-5);
+  }
+  .design-body {
+    font-size: var(--t-lead);
+    line-height: 1.45;
+    max-width: 26em;
+  }
+  @media (min-width: 1100px) {
+    .design-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--s-6);
+    }
+  }
+  .palette-label {
+    margin-top: clamp(48px, 6vw, 88px);
+    margin-bottom: var(--s-3);
+  }
+  .palette {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: var(--s-2);
+  }
+  /* Names sit under the colour, on paper: text on the red would be below 4.5:1. */
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+  }
+  .swatch::before {
+    content: "";
+    height: clamp(120px, 14vw, 200px);
+    margin-bottom: 10px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+    background: var(--sw);
+  }
+  .swatch code {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .sw-housing {
+    --sw: var(--rec-housing);
+  }
+  .sw-plate {
+    --sw: var(--rec-plate);
+  }
+  .sw-key {
+    --sw: var(--rec-key);
+  }
+  .sw-tape {
+    --sw: var(--rec-tape);
+  }
+  .sw-glass {
+    --sw: var(--rec-glass);
+  }
+  .sw-record {
+    --sw: var(--rec-record);
+  }
+  .type-note {
+    margin-top: var(--s-3);
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+
+  /* ---------- how ---------- */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--s-5) var(--s-4);
+  }
+  .step {
+    position: relative;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .step h3 {
+    font-size: var(--t-h2);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .step p {
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .step::before {
+    content: attr(data-n);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: clamp(88px, 11vw, 168px);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+  .step-shot {
+    margin-top: -0.9em;
+    margin-bottom: var(--s-2);
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    background: var(--rec-plate);
+  }
+  /* Each step looks at the part of the panel it is about: the knobs, the red key, the saved card. */
+  .step-shot img {
+    width: 240%;
+    max-width: none;
+    height: auto;
+  }
+  .shot-1 img {
+    transform: translate(0, -42%);
+  }
+  .shot-2 img {
+    transform: translate(-29%, -22%);
+  }
+  .shot-3 img {
+    width: 170%;
+    transform: translate(-20%, -12%);
+  }
+  .shortcuts {
+    margin-top: clamp(48px, 6vw, 88px);
+    max-width: 860px;
+  }
+  .shortcuts table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--t-body);
+  }
+  .shortcuts caption {
+    display: table-caption;
+    text-align: left;
+    padding-bottom: var(--s-2);
+  }
+  .shortcuts th,
+  .shortcuts td {
+    text-align: left;
+    padding: 14px 16px 14px 0;
+    border-top: 1px solid var(--hair);
+    font-weight: 400;
+  }
+  .shortcuts thead th {
+    border-top: 0;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--ink-2);
+    padding-block: 6px;
+  }
+  .keys {
+    display: inline-flex;
+    gap: 4px;
+  }
+  kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+    border-bottom-width: 3px;
+    border-radius: 5px;
+    background: var(--rec-key);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 1;
+  }
+  .shortcut-note {
+    margin-top: var(--s-2);
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+
+  /* ---------- numbers: the glass ---------- */
+  .figures {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--s-5) var(--s-4);
+  }
+  .numbers .label {
+    margin-bottom: clamp(40px, 6vw, 80px);
+  }
+  .figure {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    padding-top: var(--s-3);
+    border-top: 1px solid color-mix(in srgb, var(--rec-glass-ink) 22%, transparent);
+  }
+  .figure dt {
+    font-size: clamp(52px, 5.6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-variation-settings: "opsz" 72;
+    font-variant-numeric: lining-nums;
+    white-space: nowrap;
+  }
+  .figure dd {
+    margin: 0;
+    color: var(--rec-glass-ink-2);
+    line-height: 1.5;
+    max-width: 22em;
+  }
+  .limits {
+    margin-top: clamp(40px, 6vw, 80px);
+    max-width: 44em;
+    font-size: 15px;
+    color: var(--rec-glass-ink-2);
+  }
+
+  /* ---------- poster ---------- */
+  .poster {
+    display: grid;
+    gap: var(--s-5);
+    align-items: center;
+  }
+  .poster-art {
+    justify-self: center;
+    width: min(440px, 100%);
+    transform: rotate(-2.5deg);
+    box-shadow: 0 40px 60px -34px color-mix(in srgb, var(--rec-tape) 70%, transparent);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 500ms var(--ease);
+  }
+  .poster-art:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+  .poster-art img {
+    width: 100%;
+    height: auto;
+  }
+  .poster-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-3);
+  }
+  .poster-text > p:not(.label) {
+    font-size: var(--t-lead);
+    color: var(--ink-2);
+    max-width: 22em;
+  }
+  @media (min-width: 900px) {
+    .poster {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--s-6);
+    }
+  }
+
+  /* ---------- get ---------- */
+  .get-also {
+    max-width: 38em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .object-icon {
+      animation: none;
+    }
+    .poster-art {
+      transition: none;
+    }
+  }
+</style>

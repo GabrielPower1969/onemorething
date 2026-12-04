@@ -1,0 +1,656 @@
+---
+/**
+ * /one-of-one — One of One (一一学堂), a small after-school class. First subject: Chinese.
+ * Same sheet layout as the other project pages (src/styles/project.css). The page is themed per
+ * subject: SUBJECTS below lists them, `data-subject` on the root picks the palette, and the bar at
+ * the top shows which one is open. Adding maths later means a palette block in <style>, a `subject`
+ * prop and its copy; the layout stays.
+ */
+import "../styles/project.css";
+import "../styles/ooo-fonts.css";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import OooLogo from "../components/OooLogo.astro";
+import { SITE } from "../config/site";
+import { rich, useT, type Locale, type MessageKey } from "../i18n";
+import { BOTH } from "../i18n/alternates";
+import { publishedCountSafe } from "../lib/page-data";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const count = await publishedCountSafe();
+const k = (key: string) => t(`oneofone.${key}` as MessageKey);
+
+const SUBJECTS = [
+  { id: "chinese", label: k("subChinese"), open: true },
+  { id: "maths", label: k("subMaths"), open: false },
+  { id: "cs", label: k("subCs"), open: false },
+  { id: "art", label: k("subArt"), open: false },
+];
+const IDEAS = ["i1", "i2", "i3", "i4"];
+const CUSTOM = ["c1", "c2", "c3", "c4"];
+const BUBBLES = ["sb1", "sb2", "sb3", "sb4"];
+const REPORT = ["p1", "p2", "p3", "p4", "p5"];
+const FACTS = ["wTime", "wPlace", "wSize", "wFirst"];
+const DOCK = [
+  { href: "#idea", label: k("navIdea") },
+  { href: "#speak", label: k("navSpeak") },
+  { href: "#join", label: k("navJoin"), main: true },
+  { href: "#parents", label: k("navParents") },
+  { href: "#when", label: k("navWhen") },
+];
+---
+
+<Base
+  page={{ locale: lang, path: "/one-of-one", available: BOTH }}
+  title={k("title")}
+  description={k("description")}
+  ogImage="/one-of-one/og.png"
+  showWriting={count > 0}
+>
+  <div class="ooo" data-subject="chinese">
+    <div class="pp">
+      <ul class="subjects" role="list" aria-label={k("subjects")}>
+        {
+          SUBJECTS.map((s) => (
+            <li class:list={["subject", `subject-${s.id}`, s.open && "is-open"]} aria-current={s.open ? "true" : undefined}>
+              <span class="subject-dot" aria-hidden="true" />
+              <span class="subject-name">{s.label}</span>
+              <span class="subject-when">{s.open ? k("subNow") : k("subSoon")}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <section class="sheet hero" data-section="ooo-hero" data-ghost-a={k("ghostTop")} data-ghost-b={k("ghostBottom")}>
+        <p class="tab meta"><span class="dot" aria-hidden="true"></span>{k("tab")}</p>
+        <p class="status meta">{k("status")}<span class="dot" aria-hidden="true"></span></p>
+        <p class="say say-l" set:html={rich(k("heroLeft"))} />
+        <div class="object">
+          <OooLogo class="hero-logo" />
+          <h1 class="name">
+            <span class="name-en" lang="en">{k("title")}</span>
+            <span class="name-cn" lang="zh-Hans">{k("cn")}</span>
+          </h1>
+        </div>
+        <p class="say say-r" set:html={rich(k("heroRight"))} />
+      </section>
+
+      <section class="sheet band" data-reveal>
+        <p class="phrase" lang="zh-Hans">
+          {[...k("phrase")].map((ch) => <span class="glyph">{ch}</span>)}
+        </p>
+        <p class="gloss"><em>{k("phraseGloss")}</em></p>
+        <p class="lead quiet band-intro">{k("intro")}</p>
+      </section>
+
+      <section id="idea" class="sheet" data-section="ooo-loop" aria-labelledby="idea-h" data-reveal>
+        <header class="sheet-head">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("ideaHeading")}</p>
+          <h2 id="idea-h" class="title" set:html={rich(k("ideaTitle"))} />
+        </header>
+        <ol class="points" role="list">
+          {
+            IDEAS.map((p, i) => (
+              <li>
+                <span class="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3>{k(`${p}Title`)}</h3>
+                <p>{k(`${p}Body`)}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="custom">
+          <h3>{k("customTitle")}</h3>
+          <ul role="list">
+            {CUSTOM.map((c) => <li><span class="dot" aria-hidden="true" />{k(c)}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="speak" class="sheet speak" data-section="ooo-kept" aria-labelledby="speak-h" data-reveal>
+        <div class="speak-text">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("speakHeading")}</p>
+          <h2 id="speak-h" class="title" set:html={rich(k("speakTitle"))} />
+          <p class="lead quiet">{k("speakBody")}</p>
+        </div>
+        <ul class="bubbles" role="list" lang="zh-Hans">
+          {BUBBLES.map((b, i) => <li class:list={["bubble", `bubble-${i + 1}`]}>{k(b)}</li>)}
+        </ul>
+      </section>
+
+      <section id="parents" class="sheet dark parents" data-section="ooo-teacher" aria-labelledby="parents-h" data-reveal>
+        <div class="parents-text">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("parentsHeading")}</p>
+          <h2 id="parents-h" class="title">{k("parentsTitle")}</h2>
+        </div>
+        <ol class="report" role="list">
+          {
+            REPORT.map((r, i) => (
+              <li>
+                <span class="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {k(r)}
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="sheet teachers" aria-labelledby="teachers-h" data-reveal>
+        <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("teachersHeading")}</p>
+        <h2 id="teachers-h" class="title" set:html={rich(k("teachersTitle"))} />
+        <p class="lead quiet">{k("teachersBody")}</p>
+      </section>
+
+      <section id="when" class="sheet when" data-section="ooo-open" aria-labelledby="when-h" data-reveal>
+        <header class="sheet-head">
+          <h2 id="when-h" class="label meta"><span class="dot" aria-hidden="true"></span>{k("whenHeading")}</h2>
+        </header>
+        <dl class="facts">
+          {
+            FACTS.map((f) => (
+              <div class="fact">
+                <dt>{k(f)}</dt>
+                <dd>{k(`${f}V`)}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="next">
+          <h3>{k("nextTitle")}</h3>
+          <p>{k("nextBody")}</p>
+        </div>
+      </section>
+
+      <section class="sheet poster" aria-labelledby="poster-h" data-reveal>
+        <div class="poster-art">
+          <img src="/one-of-one/poster.webp" width="1242" height="1656" alt={k("posterAlt")} loading="lazy" decoding="async" />
+        </div>
+        <div class="poster-text">
+          <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("posterHeading")}</p>
+          <h2 id="poster-h" class="title">{k("posterTitle")}</h2>
+          <div class="logo-card">
+            <OooLogo class="card-logo" />
+            <p class="small">{k("logoBody")}</p>
+          </div>
+          <a class="button ghost" href="/one-of-one/poster.png" download="one-of-one-poster.png">
+            <Icon name="download" size={18} />
+            {k("posterDownload")}
+          </a>
+        </div>
+      </section>
+
+      <section id="join" class="sheet closing" data-section="ooo-join" aria-labelledby="join-h" data-reveal>
+        <p class="label meta"><span class="dot" aria-hidden="true"></span>{k("joinHeading")}</p>
+        <h2 id="join-h" class="title title-xl" set:html={rich(k("joinTitle"))} />
+        <p class="lead quiet">{k("joinBody")}</p>
+        <a class="button" href={`mailto:${SITE.email}`} data-track-email="mailto">
+          <Icon name="mail" size={20} />
+          {k("joinButton")}
+        </a>
+      </section>
+    </div>
+
+    <nav class="pp-dock" aria-label={k("dock")}>
+      {
+        DOCK.map((d) => (
+          <a href={d.href} class:list={[d.main && "dock-main"]}>
+            {d.main && <span class="dot" aria-hidden="true" />}
+            {d.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</Base>
+
+<style>
+  /* ---------- palette: one block per subject ---------- */
+  .ooo[data-subject="chinese"] {
+    --paper: var(--ooo-paper);
+    --ink: var(--ooo-ink);
+    --ink-2: var(--ooo-ink-2);
+    --hair: var(--ooo-line);
+    --dock-dot: var(--ooo-rose);
+    color: var(--ink);
+  }
+  .ooo[data-subject="chinese"] .pp {
+    --pp-ground: var(--ooo-ground);
+    --pp-accent: var(--ooo-rose);
+    --pp-accent-ink: var(--ooo-rose-ink);
+    --pp-shadow: var(--ooo-plum);
+    --pp-dark: var(--ooo-plum);
+    --pp-dark-ink: var(--ooo-plum-ink);
+    --pp-dark-ink-2: var(--ooo-plum-ink-2);
+  }
+  .ooo {
+    --cn-display: "Noto Serif SC", "Songti SC", "STSong", serif;
+  }
+  .ooo :global(.pp-dock a) {
+    color: var(--ooo-ink-2);
+  }
+  .ooo :global(.pp-dock .dock-main) {
+    color: var(--ooo-paper);
+  }
+
+  /* ---------- the subject bar ---------- */
+  .subjects {
+    list-style: none;
+    margin: 0 0 4px;
+    padding: 0 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+  }
+  :lang(zh-Hans) .subjects {
+    font-family: var(--font-zh);
+    font-size: 15px;
+  }
+  .subject {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    color: var(--ooo-ink-2);
+  }
+  .subject.is-open {
+    background: var(--ooo-paper);
+    color: var(--ooo-ink);
+  }
+  .subject-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ooo-rose);
+  }
+  .subject-maths .subject-dot {
+    background: var(--ooo-maths);
+  }
+  .subject-cs .subject-dot {
+    background: var(--ooo-cs);
+  }
+  .subject-art .subject-dot {
+    background: var(--ooo-art);
+  }
+  .subject-when {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ooo-ink-2);
+  }
+
+  /* ---------- hero ---------- */
+  .ooo .hero::before,
+  .ooo .hero::after {
+    font-family: "Newsreader Variable", var(--cn-display);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.04em;
+    color: color-mix(in srgb, var(--ooo-rose) 11%, transparent);
+  }
+  :lang(zh-Hans) .ooo .hero::before,
+  :lang(zh-Hans) .ooo .hero::after {
+    font-style: normal;
+    letter-spacing: 0;
+    font-size: clamp(96px, 20vw, 330px);
+  }
+  .ooo :global(.hero-logo) {
+    width: clamp(220px, 26vw, 400px);
+  }
+  /* One stroke is written, then the other; the star arrives last. */
+  .ooo :global(.hero-logo .stroke) {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: write 700ms var(--ease) 300ms both;
+  }
+  .ooo :global(.hero-logo .stroke-2) {
+    animation-delay: 1000ms;
+  }
+  .ooo :global(.hero-logo .star) {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: pop 500ms var(--ease) 1700ms both;
+  }
+  @keyframes write {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.2;
+    }
+  }
+  .name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--s-2);
+  }
+  .name-en {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(36px, 4.4vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 72;
+  }
+  .name-cn {
+    font-family: var(--cn-display);
+    font-weight: 900;
+    font-size: clamp(20px, 2vw, 28px);
+    letter-spacing: 0.3em;
+    margin-right: -0.3em;
+    color: var(--ooo-rose-ink);
+  }
+
+  /* ---------- band: the four characters, each in its practice square ---------- */
+  .band {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--s-3);
+  }
+  .phrase {
+    display: flex;
+    gap: clamp(6px, 1.2vw, 16px);
+    font-family: var(--cn-display);
+    font-weight: 900;
+    font-size: clamp(52px, 12.5vw, 200px);
+    line-height: 1;
+  }
+  .glyph {
+    display: grid;
+    place-items: center;
+    width: 1.3em;
+    height: 1.3em;
+    border: 3px solid var(--ooo-rose);
+    border-radius: 0.12em;
+    background:
+      linear-gradient(var(--ooo-line), var(--ooo-line)) 50% 0 / 2px 100% no-repeat,
+      linear-gradient(var(--ooo-line), var(--ooo-line)) 0 50% / 100% 2px no-repeat;
+  }
+  .gloss {
+    font-size: clamp(24px, 3vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .band-intro {
+    max-width: 32em;
+  }
+
+  /* ---------- everything custom ---------- */
+  .custom {
+    margin-top: var(--s-4);
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: 22px;
+    background: var(--ooo-ground);
+    display: grid;
+    gap: var(--s-3);
+  }
+  .custom h3 {
+    font-size: clamp(26px, 3.4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  :lang(zh-Hans) .custom h3 {
+    font-family: var(--cn-display);
+    font-weight: 900;
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+  .custom ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .custom li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--ooo-paper);
+    font-size: var(--t-body);
+  }
+
+  /* ---------- speaking ---------- */
+  .speak {
+    display: grid;
+    gap: var(--s-5);
+    align-items: center;
+  }
+  .speak-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .bubbles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 28px);
+    font-family: var(--cn-display);
+    font-weight: 900;
+    font-size: clamp(24px, 3vw, 44px);
+    line-height: 1.2;
+  }
+  .bubble {
+    position: relative;
+    padding: 0.8em 1em;
+    border-radius: 1.2em 1.2em 1.2em 0.2em;
+    background: var(--ooo-ground);
+    color: var(--ooo-ink);
+    justify-self: start;
+  }
+  .bubble-2,
+  .bubble-3 {
+    background: var(--ooo-rose-ink);
+    color: var(--ooo-paper);
+    border-radius: 1.2em 1.2em 0.2em 1.2em;
+    justify-self: end;
+  }
+  .bubble-2 {
+    margin-top: 1.2em;
+  }
+  .bubble-3 {
+    order: 4;
+    margin-top: 0.4em;
+  }
+  @media (min-width: 960px) {
+    .speak {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: var(--s-6);
+    }
+  }
+
+  /* ---------- parents: the report card ---------- */
+  .parents {
+    display: grid;
+    gap: var(--s-5);
+    align-items: center;
+  }
+  .parents-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .parents-text .small {
+    max-width: 30em;
+  }
+  .report {
+    list-style: none;
+    margin: 0;
+    padding: clamp(20px, 3vw, 40px);
+    border-radius: 20px;
+    background: var(--ooo-paper);
+    color: var(--ooo-ink);
+    transform: rotate(1.5deg);
+    font-size: var(--t-lead);
+    line-height: 1.3;
+  }
+  .report li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-2);
+    padding-block: 16px;
+    border-top: 1px dashed var(--ooo-line);
+  }
+  .report li:first-child {
+    border-top: 0;
+  }
+  .ooo .report .num {
+    color: var(--ooo-rose-ink);
+  }
+  @media (min-width: 960px) {
+    .parents {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: var(--s-6);
+    }
+  }
+
+  /* ---------- teachers ---------- */
+  .teachers {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+
+  /* ---------- when and where ---------- */
+  .facts {
+    margin: 0;
+  }
+  .fact {
+    display: grid;
+    gap: 4px var(--s-4);
+    padding-block: 20px;
+    border-top: 1px solid var(--hair);
+  }
+  .fact dt {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    padding-top: 0.5em;
+  }
+  :lang(zh-Hans) .fact dt {
+    font-family: var(--font-zh);
+    font-size: 15px;
+  }
+  .fact dd {
+    margin: 0;
+    font-size: var(--t-h2);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    max-width: 26em;
+  }
+  @media (min-width: 720px) {
+    .fact {
+      grid-template-columns: 12em 1fr;
+    }
+  }
+  .next {
+    margin-top: var(--s-4);
+    padding: var(--s-3);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--ooo-ground) 55%, var(--ooo-paper));
+    display: grid;
+    gap: 6px;
+    max-width: 44em;
+  }
+  .next h3 {
+    font-size: var(--t-h2);
+    line-height: 1.2;
+  }
+  .next p {
+    color: var(--ink-2);
+  }
+
+  /* ---------- logo and poster ---------- */
+  .poster {
+    display: grid;
+    gap: var(--s-5);
+    align-items: center;
+  }
+  .poster-art {
+    justify-self: center;
+    width: min(440px, 100%);
+    transform: rotate(-2.5deg);
+    box-shadow: 0 40px 60px -34px color-mix(in srgb, var(--ooo-plum) 60%, transparent);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 500ms var(--ease);
+  }
+  .poster-art:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+  .poster-art img {
+    width: 100%;
+    height: auto;
+  }
+  .poster-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-3);
+  }
+  .logo-card {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-3);
+    border: 1px solid var(--hair);
+    border-radius: 18px;
+    max-width: 34em;
+  }
+  .ooo :global(.card-logo) {
+    flex: none;
+    width: 132px;
+  }
+  @media (max-width: 560px) {
+    .logo-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  @media (min-width: 900px) {
+    .poster {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--s-6);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ooo :global(.hero-logo .stroke),
+    .ooo :global(.hero-logo .star) {
+      animation: none;
+    }
+    .poster-art {
+      transition: none;
+    }
+  }
+</style>
