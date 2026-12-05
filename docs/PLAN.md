@@ -32,12 +32,12 @@ embeds (v1.1), per-post OG image generation (v1.1), percentage canaries (no traf
 | F1 | Domain is on Cloudflare DNS | `dig NS` → `*.ns.cloudflare.com` · A · 2026-10-13 |
 | F2 | `gabriel@onemorething.today` already forwards to Gabriel's inbox via Email Routing | release reviewer, `wrangler` read-only · A · 2026-10-13 — **r1 said "unknown"; overturned by A-level evidence** |
 | F3 | Current wrangler OAuth login can create D1/R2 and read zones/email routing; it cannot configure Cloudflare Access | `wrangler whoami` scope list · A · 2026-10-13 — **r1 said "workers write only"; that was a truncated read of the scope list** |
-| F4 | Repo `GabrielPower1969/onemorething` is public and empty; SSH push works | `gh repo view`, `ssh -T` · A · 2026-10-13 |
+| F4 | Repo `OneMoreGab/onemorething` is public and empty; SSH push works | `gh repo view`, `ssh -T` · A · 2026-10-13 |
 | F5 | astro 7.3.8, @astrojs/cloudflare 14.3.4, wrangler 4.149.0 (pinned as devDependency) | `npm view`, installed · A · 2026-10-13 |
 | F6 | Astro 7: bindings via `import { env } from "cloudflare:workers"`; `Astro.locals.runtime` removed; `session: false` and `security.csp` exist | adapter + astro type definitions in `node_modules` · A · 2026-10-13 |
 | F7 | Workers Version/Preview URLs are public unless Access protects them; they share production bindings | developers.cloudflare.com/workers/versions-and-deployments/version-urls/ · A (quoted by reviewer) · 2026-10-13 |
 | F8 | D1 free plan: 100k rows written/day per **account**; hitting it blocks all D1 queries | developers.cloudflare.com/d1/platform/pricing/ · A (quoted by reviewer) · 2026-10-13 |
-| F9 | Link targets resolve: flowgt.co.nz, loyalasabook.com, cita.org.nz, themuse.org.nz, github.com/GabrielPower1969 | HTTP fetch of each `<title>` · A · 2026-10-13. LinkedIn URL blocks bots (HTTP 999) · C |
+| F9 | Link targets resolve: flowgt.co.nz, loyalasabook.com, cita.org.nz, themuse.org.nz, github.com/OneMoreGab | HTTP fetch of each `<title>` · A · 2026-10-13. LinkedIn URL blocks bots (HTTP 999) · C |
 | F10 | Bio facts (roles, years, degree, prior employers) | Gabriel's own CV notes (private, not in repo) · C until Gabriel approves the copy |
 
 ---

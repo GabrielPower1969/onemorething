@@ -17,7 +17,7 @@ export type SocialId = "github" | "linkedin" | "youtube" | "bilibili";
 
 /** Profiles of Gabriel himself (also used for JSON-LD sameAs). Empty url = hidden. */
 export const SOCIAL: { id: SocialId; url: string; header: boolean }[] = [
-  { id: "github", url: "https://github.com/GabrielPower1969", header: true },
+  { id: "github", url: "https://github.com/OneMoreGab", header: true },
   { id: "linkedin", url: "https://www.linkedin.com/in/gabriel-chen-digimon-programer", header: true },
   { id: "youtube", url: "https://www.youtube.com/@OneMoreGab", header: true },
   { id: "bilibili", url: "https://space.bilibili.com/109002669", header: true },
@@ -39,7 +39,7 @@ export const PROJECTS: { id: ProjectId; path?: string; url?: string; fresh?: boo
 
 /** FlowGT Recorder product page (src/views/Recorder.astro). */
 export const RECORDER = {
-  repo: "https://github.com/GabrielPower1969/flowgt-recorder",
+  repo: "https://github.com/OneMoreGab/flowgt-recorder",
   poster: "/recorder/poster.png",
 } as const;
 

@@ -40,7 +40,7 @@ It is a quiet site: paper-white pages, one serif typeface, one small typing anim
 ## 4 · Install
 
 ```bash
-git clone https://github.com/GabrielPower1969/onemore-thing.git && cd onemorething
+git clone https://github.com/OneMoreGab/onemore-thing.git && cd onemorething
 npm install
 npm run db:migrate:local       # create the local database tables
 npx wrangler types             # binding types, needed by the type check
