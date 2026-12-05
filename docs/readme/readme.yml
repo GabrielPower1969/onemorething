@@ -66,7 +66,7 @@ stats:
 terminal:
   title: Fresh clone to a running site (tested 2026-12-05, Node 23, macOS)
   lines:
-    - "$ git clone https://github.com/GabrielPower1969/onemorething.git && cd onemorething"
+    - "$ git clone https://github.com/GabrielPower1969/onemore-thing.git && cd onemorething"
     - "$ npm install"
     - "added 327 packages in 8s"
     - "$ npm run db:migrate:local"
